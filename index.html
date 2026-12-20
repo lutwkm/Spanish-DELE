@@ -1,0 +1,2986 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DELE / SIELE 西班牙語檢定文法大全 (A1 - C1 完整考綱版)</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Inter 與 Noto Sans TC -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- 引入 Phosphor Icons 圖示庫 -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                    },
+                    colors: {
+                        spanishRed: '#AA151B',
+                        spanishYellow: '#F1BF00',
+                        warmBg: '#F8F7F4',
+                        cardBg: '#FFFFFF'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-warmBg text-slate-800 antialiased selection:bg-amber-200 selection:text-slate-900 flex flex-col min-h-screen">
+
+    <!-- 頂部導覽列 -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+            <!-- Logo 與檢定標題 -->
+            <div class="flex items-center space-x-2.5 min-w-0">
+                <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none shrink-0" aria-label="開啟目錄">
+                    <i class="ph ph-list text-2xl"></i>
+                </button>
+                <div onclick="showSyllabusOverview()" class="flex items-center space-x-2.5 cursor-pointer group min-w-0">
+                    <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-spanishRed via-red-600 to-amber-500 flex items-center justify-center text-white font-extrabold shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                        DELE
+                    </span>
+                    <div class="truncate">
+                        <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 truncate">DELE / SIELE 文法大全</h1>
+                        <p class="text-[11px] text-slate-500 hidden sm:block">A1-C2 全級別考綱 ・ 高頻文法用句深度解析 ・ 西英中三語發音</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 搜尋框與三語顯示切換 -->
+            <div class="flex items-center space-x-2 sm:space-x-3 shrink-0">
+                <div class="relative w-36 sm:w-56 md:w-72">
+                    <i class="ph ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    <input type="text" id="search-input" placeholder="搜尋考點、時態、連接詞..." 
+                           class="w-full pl-9 pr-3 py-1.5 bg-slate-100 border border-transparent focus:border-spanishRed focus:bg-white rounded-xl text-xs sm:text-sm transition-all outline-none">
+                </div>
+                
+                <!-- 英/中翻譯顯示切換 -->
+                <div class="flex items-center bg-slate-100 p-1 rounded-xl text-xs font-semibold">
+                    <button onclick="toggleLang('en')" id="btn-toggle-en" class="px-2 py-1 rounded-lg bg-white text-slate-900 shadow-sm transition-all">EN</button>
+                    <button onclick="toggleLang('zh')" id="btn-toggle-zh" class="px-2 py-1 rounded-lg bg-white text-slate-900 shadow-sm ml-1 transition-all">中</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要內容區塊 -->
+    <div class="flex-1 max-w-7xl w-full mx-auto flex relative">
+        
+        <!-- 手機版側邊欄遮罩 -->
+        <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden transition-opacity"></div>
+
+        <!-- 左側 DELE 考綱樹狀目錄 -->
+        <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-80 bg-white lg:bg-transparent border-r border-slate-200 lg:border-none transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out flex flex-col h-full lg:h-[calc(100vh-4rem)] lg:sticky lg:top-16 overflow-y-auto p-4">
+            <div class="flex items-center justify-between lg:hidden mb-4 pb-2 border-b border-slate-100">
+                <span class="font-bold text-slate-800">DELE / SIELE 檢定目錄</span>
+                <button id="close-sidebar-btn" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">
+                    <i class="ph ph-x text-xl"></i>
+                </button>
+            </div>
+
+            <!-- 檢定備考進度與總覽按鈕 -->
+            <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 rounded-2xl p-4 text-white mb-4 shadow-md">
+                <div class="flex justify-between items-center mb-1.5">
+                    <span class="text-xs font-bold text-amber-400 tracking-wider flex items-center gap-1">
+                        <i class="ph-fill ph-graduation-cap"></i> A1–C2 備考進度
+                    </span>
+                    <span id="progress-text" class="text-xs font-bold text-slate-200">0 / 26 考點</span>
+                </div>
+                <div class="w-full bg-slate-700 rounded-full h-2 overflow-hidden">
+                    <div id="progress-bar" class="bg-gradient-to-r from-spanishRed to-spanishYellow h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-slate-700/80 text-xs">
+                    <button onclick="showSyllabusOverview()" class="text-amber-300 hover:text-amber-200 font-semibold flex items-center gap-1">
+                        <i class="ph ph-exam"></i> A1–C2 考綱總覽
+                    </button>
+                    <div class="space-x-2 text-slate-300">
+                        <button onclick="toggleAllCategories(true)" class="hover:text-white">全展開</button>
+                        <span>/</span>
+                        <button onclick="toggleAllCategories(false)" class="hover:text-white">全收合</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DELE 級別快速篩選器 (完整 A1 - C2) -->
+            <div class="flex flex-wrap gap-1.5 mb-4">
+                <button onclick="filterByLevel('ALL')" data-level="ALL" class="level-filter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-spanishRed text-white shadow-sm transition-all">全部</button>
+                <button onclick="filterByLevel('A1')" data-level="A1" class="level-filter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all">A1</button>
+                <button onclick="filterByLevel('A2')" data-level="A2" class="level-filter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all">A2</button>
+                <button onclick="filterByLevel('B1')" data-level="B1" class="level-filter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all">B1</button>
+                <button onclick="filterByLevel('B2')" data-level="B2" class="level-filter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all">B2</button>
+                <button onclick="filterByLevel('C1')" data-level="C1" class="level-filter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all">C1</button>
+                <button onclick="filterByLevel('C2')" data-level="C2" class="level-filter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all">C2</button>
+            </div>
+
+            <!-- 樹狀目錄容器 -->
+            <nav id="grammar-tree" class="space-y-2.5 flex-1 pb-10">
+                <div class="p-4 text-xs text-slate-400 text-center">正在載入 A1-C2 檢定文法目錄...</div>
+            </nav>
+        </aside>
+
+        <!-- 右側主要閱讀與測驗區 -->
+        <main class="flex-1 p-4 sm:p-6 lg:p-8 min-w-0">
+            <!-- 麵包屑導覽 -->
+            <nav id="breadcrumb" class="flex items-center space-x-2 text-xs sm:text-sm text-slate-500 mb-4 flex-wrap">
+                <span class="font-bold text-spanishRed">DELE / SIELE 官方文法考綱總覽 (A1 - C2 完整架構)</span>
+            </nav>
+
+            <!-- 動態內容容器 -->
+            <div id="content-area" class="space-y-6">
+                <div class="bg-white rounded-3xl p-8 border border-slate-200 text-center space-y-3">
+                    <h2 class="text-xl font-bold text-slate-800">DELE / SIELE 西班牙語檢定文法大全 (A1 - C2)</h2>
+                    <p class="text-sm text-slate-500">正在初始化完整考綱與高頻例句解析資料庫...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 複製成功提示 Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg text-sm flex items-center space-x-2 transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+        <i class="ph-fill ph-check-circle text-emerald-400 text-lg"></i>
+        <span id="toast-msg">已複製例句到剪貼簿</span>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. DELE / SIELE 官方考綱完整文法資料庫 (結構化：一詞一例 + 高頻動詞片語庫)
+        // =========================================================================
+        const grammarDatabase = [
+            {
+                categoryId: "cat-a1-foundations",
+                categoryTitle: "單元一：名詞、冠詞、形容詞與重音規則",
+                categoryEn: "Nouns, Articles, Adjectives & Accentuation",
+                level: "A1",
+                levelBadge: "A1 入門基石",
+                topics: [
+                    {
+                        id: "accent-phonetics",
+                        level: "A1",
+                        title: "重音規則與區別重音符號 (Tilde Diacrítica)",
+                        enTitle: "Stress Rules & Diacritical Accent Marks",
+                        summary: "DELE 聽力與寫作基礎：掌握重音位置規則，以及決定單字詞性與意義的區別重音符號（每組均附一對一對比造句）。",
+                        rules: [
+                            {
+                                subtitle: "1. 三大重音基本鐵律",
+                                desc: "(1) 以母音 (a,e,i,o,u) 或 n, s 結尾的單字，重音在倒數第二音節（如 casa, hablan）。(2) 以其他子音結尾的單字，重音在最後一音節（如 hablar, ciudad）。(3) 凡違反上述兩條規則者，必須標註重音符號（如 café, lápiz, médico）。",
+                                formula: "重音在倒數第三音節（如 teléfono, rápido）永遠必須標註重音符號！"
+                            }
+                        ],
+                        vocabItems: [
+                            {
+                                term: "tú (你)  vs.  tu (你的)",
+                                meaning: "人稱代名詞 vs. 所有格形容詞",
+                                es: "Tú tienes que traer tu propio libro.",
+                                en: "You have to bring your own book.",
+                                zh: "你必須帶你自己的書。"
+                            },
+                            {
+                                term: "él (他)  vs.  el (定冠詞)",
+                                meaning: "人稱代名詞 vs. 陽性單數定冠詞",
+                                es: "Él siempre lee el periódico por la mañana.",
+                                en: "He always reads the newspaper in the morning.",
+                                zh: "他總是在早上看報紙。"
+                            },
+                            {
+                                term: "sé (我知道 / 我是)  vs.  se (反身/受格代名詞)",
+                                meaning: "saber/ser 變位 vs. 代名詞",
+                                es: "No sé cómo se llama ese profesor.",
+                                en: "I don't know what that teacher's name is.",
+                                zh: "我不知道那位老師叫什麼名字。"
+                            },
+                            {
+                                term: "té (茶)  vs.  te (你-受格)",
+                                meaning: "名詞（茶） vs. 受格代名詞",
+                                es: "¿Te preparo una taza de té verde?",
+                                en: "Shall I make you a cup of green tea?",
+                                zh: "我幫你泡一杯綠茶好嗎？"
+                            },
+                            {
+                                term: "sí (是的 / 反身自己)  vs.  si (如果 / 是否)",
+                                meaning: "肯定副詞 vs. 條件連接詞",
+                                es: "Sí, iré a la fiesta si termino mi trabajo.",
+                                en: "Yes, I will go to the party if I finish my work.",
+                                zh: "是的，如果我完成工作我就會去派對。"
+                            },
+                            {
+                                term: "más (更 / 比較多)  vs.  mas (但是-書面語)",
+                                meaning: "數量副詞 vs. 轉折連接詞",
+                                es: "Quiero estudiar más horas, mas estoy muy cansado.",
+                                en: "I want to study more hours, but I am very tired.",
+                                zh: "我想多讀幾個小時的書，但我非常累。"
+                            }
+                        ],
+                        examples: [
+                            {
+                                es: "Para mí, mi familia es lo más importante en esta vida.",
+                                en: "For me, my family is the most important thing in this life.",
+                                zh: "對我而言，我的家人是這輩子最重要的。",
+                                note: "Para mí (介系詞後人稱代名詞有重音) vs mi familia (所有格形容詞無重音)。"
+                            }
+                        ],
+                        quiz: {
+                            question: "【DELE A1 真題模擬】選出重音符號完全正確的句子：「如果他想要，我會給他更多茶。」",
+                            options: [
+                                "Si el quiere, le doy mas te.",
+                                "Sí él quiere, le doy más té.",
+                                "Si él quiere, le doy más té."
+                            ],
+                            answer: 2,
+                            explanation: "Si (如果，無重音)；él (他，有重音)；más (更多，有重音)；té (茶，有重音)。"
+                        }
+                    },
+                    {
+                        id: "nouns-articles-contractions",
+                        level: "A1",
+                        title: "名詞陰陽性例外、冠詞省略與縮合 (al / del)",
+                        enTitle: "Noun Gender Exceptions, Article Omission & Contractions",
+                        summary: "除了基本的 -o/-a 規則外，DELE 考試特別喜歡考陰陽性例外名詞，以及什麼時候「不能加冠詞」。",
+                        rules: [
+                            {
+                                subtitle: "1. 陰性單數用 el 規則 (el agua / el águila)",
+                                desc: "以重音 a- 或 ha- 開頭的「陰性單數」名詞，為避免母音碰撞，定冠詞改用 el，但複數恢復 las，且形容詞永遠保持陰性！",
+                                formula: "el agua limpia (乾淨的水 - 陰性單數用 el 搭配陰性形容詞 limpia) ｜ las aguas limpias"
+                            },
+                            {
+                                subtitle: "2. 冠詞的省略鐵律（DELE 填空高頻考點）",
+                                desc: "在動詞 ser 後面直接接「職業、國籍、宗教、政治立場」時，不加不定冠詞 un/una（除非後面有形容詞修飾！）。",
+                                formula: "Soy médico. (我是醫生 - 不加 un) ｜ Soy un buen médico. (我是個好醫生 - 有修飾詞要加 un)"
+                            }
+                        ],
+                        vocabItems: [
+                            {
+                                term: "el agua / el águila / el hambre (陰性名詞用 el)",
+                                meaning: "水 / 老鷹 / 飢餓（陰性單數特殊音變）",
+                                es: "El agua de esta botella está muy fría.",
+                                en: "The water in this bottle is very cold.",
+                                zh: "這瓶子裡的水非常冰涼（注意形容詞 fría 仍為陰性）。"
+                            },
+                            {
+                                term: "el problema / el tema / el mapa / el día (陽性例外)",
+                                meaning: "問題 / 主題 / 地圖 / 日子（字尾為 a 卻是陽性）",
+                                es: "Tenemos un problema muy serio con el sistema.",
+                                en: "We have a very serious problem with the system.",
+                                zh: "我們的系統遇到了一個非常嚴重的問題。"
+                            },
+                            {
+                                term: "la mano / la foto / la moto / la radio (陰性例外)",
+                                meaning: "手 / 照片 / 機車 / 收音機（字尾為 o 卻是陰性）",
+                                es: "La foto que sacaste ayer salió muy bonita.",
+                                en: "The photo you took yesterday came out very pretty.",
+                                zh: "你昨天拍的那張照片拍得很漂亮。"
+                            },
+                            {
+                                term: "a + el = al  /  de + el = del",
+                                meaning: "介系詞與陽性單數定冠詞縮合",
+                                es: "Vamos al cine después de salir del trabajo.",
+                                en: "We are going to the cinema after leaving work.",
+                                zh: "我們下班後要去電影院。"
+                            }
+                        ],
+                        examples: [
+                            {
+                                es: "Mi hermana es arquitecta, pero su marido es un ingeniero muy famoso.",
+                                en: "My sister is an architect, but her husband is a very famous engineer.",
+                                zh: "我姊姊是一名建築師，但她的丈夫是一位非常著名的工程師。",
+                                note: "es arquitecta 表職業無修飾詞省略冠詞；un ingeniero muy famoso 有形容詞修飾故加 un。"
+                            }
+                        ],
+                        quiz: {
+                            question: "【DELE A1 真題模擬】填入正確冠詞與形容詞：「這隻老鷹非常漂亮 (águila / bonito)」。",
+                            options: ["La águila es muy bonita.", "El águila es muy bonita.", "El águila es muy bonito."],
+                            answer: 1,
+                            explanation: "águila 為陰性名詞且重音在字首 a，故單數定冠詞用 el，但本身仍是陰性，形容詞必須用 bonita。"
+                        }
+                    },
+                    {
+                        id: "adjectives-possessives-demonstratives",
+                        level: "A1",
+                        title: "形容詞短尾化 (Apócope)、所有格與三段指示詞",
+                        enTitle: "Shortened Adjectives, Possessives & Demonstratives",
+                        summary: "部分常用形容詞放在「陽性單數名詞」前面時必須去掉字尾（短尾化）；所有格分為前置形容詞與後置重讀代名詞。",
+                        rules: [
+                            {
+                                subtitle: "1. 形容詞短尾化規則 (Apócope)",
+                                desc: "bueno → buen、malo → mal、primero → primer、tercero → tercer、alguno → algún、ninguno → ningún（僅在陽性單數名詞前縮短）。grande → gran（在陽性或陰性單數名詞前皆縮短，意為「偉大的」）。ciento → cien（在任何名詞前皆縮短）。",
+                                formula: "un buen día (美好的一天) ｜ el primer piso (一樓) ｜ una gran mujer (一位偉大的女性)"
+                            }
+                        ],
+                        vocabItems: [
+                            {
+                                term: "bueno → buen  /  malo → mal",
+                                meaning: "好的 / 壞的（陽性單數名詞前短尾）",
+                                es: "Hoy hace un buen tiempo para dar un paseo.",
+                                en: "Today the weather is good for taking a walk.",
+                                zh: "今天天氣很好，適合去散步。"
+                            },
+                            {
+                                term: "primero → primer  /  tercero → tercer",
+                                meaning: "第一的 / 第三的（陽性單數名詞前短尾）",
+                                es: "Mi oficina está en el tercer piso de este edificio.",
+                                en: "My office is on the third floor of this building.",
+                                zh: "我的辦公室在這棟大樓的三樓。"
+                            },
+                            {
+                                term: "grande → gran (單數名詞前不分陰陽性)",
+                                meaning: "偉大的 / 了不起的（置於名詞後則為「體積大的」）",
+                                es: "Cervantes fue un gran escritor español.",
+                                en: "Cervantes was a great Spanish writer.",
+                                zh: "塞萬提斯是一位偉大的西班牙作家。"
+                            },
+                            {
+                                term: "este (這個) / ese (那個) / aquel (遠處那個)",
+                                meaning: "三段距離指示詞（近、中、遠）",
+                                es: "Prefiero esta camisa de aquí a aquella de allí.",
+                                en: "I prefer this shirt here to that one over there.",
+                                zh: "比起遠處那件，我更喜歡這裡這件襯衫。"
+                            }
+                        ],
+                        examples: [
+                            {
+                                es: "Aquel coche rojo no es tuyo, es nuestro; el tuyo está en el garaje.",
+                                en: "That red car over there is not yours, it's ours; yours is in the garage.",
+                                zh: "遠處那輛紅車不是你的，是我們的；你的在車庫裡。",
+                                note: "tuyo 與 nuestro 作重讀所有格代名詞；el tuyo 表示「你的（那輛車）」。"
+                            }
+                        ],
+                        quiz: {
+                            question: "【DELE A1/A2 真題模擬】選出完全正確的片語：「第三個問題 (tercero / problema)」與「一百歐元 (ciento / euros)」：",
+                            options: ["el tercero problema / ciento euros", "el tercer problema / cien euros", "la tercer problema / cien euros"],
+                            answer: 1,
+                            explanation: "problema 為陽性單數，tercero 短尾化為 tercer；ciento 在名詞前永遠短尾化為 cien。"
+                        }
+                    }
+                ]
+            },
+            {
+                categoryId: "cat-core-verbs",
+                categoryTitle: "單元二：核心動詞辨析、逆向動詞與高頻多義動詞",
+                categoryEn: "Core Verb Contrasts, Verbs Like Gustar & Multi-meaning Verbs",
+                level: "A1-B2",
+                levelBadge: "A1-B2 動詞核心",
+                topics: [
+                    {
+                        id: "ser-estar-haber",
+                        level: "A1",
+                        title: "三大基礎動詞辨析：Ser vs. Estar vs. Haber (Hay)",
+                        enTitle: "Ser vs. Estar vs. Haber (Existence vs. Location)",
+                        summary: "DELE A1/A2 必考核心：完整掌握 Ser（本質定義）、Estar（狀態位置）與 Haber（客觀存在）的三大系統分工，以及形容詞搭配 Ser/Estar 變義全表。",
+                        tables: [
+                            {
+                                title: "Ser / Estar / Haber (Hay) 現在時變位與核心用法對照表",
+                                headers: ["人稱", "SER (本質 / 特徵 / 時間 / 事件地點)", "ESTAR (位置 / 暫時狀態 / 進行式)", "HABER (存在 - 僅第三人稱)"],
+                                rows: [
+                                    ["yo", "soy", "estoy", "—"],
+                                    ["tú", "eres", "estás", "—"],
+                                    ["él / ella / usted", "es", "está", "hay (現在式) / había (過去) / habrá (未來)"],
+                                    ["nosotros/as", "somos", "estamos", "—"],
+                                    ["vosotros/as", "sois", "estáis", "—"],
+                                    ["ellos / ellas / ustedes", "son", "están", "hay (單複數同形！)"]
+                                ]
+                            }
+                        ],
+                        rules: [
+                            {
+                                subtitle: "1. SER 的 6 大核心使用時機（本質、永久與定義）",
+                                desc: "(1) 身分、國籍、職業（不加冠詞）：Soy taiwanés y soy profesor。(2) 性格與外貌特徵：Ella es muy amable y alta。(3) 材質與所屬關係（ser de）：La mesa es de madera; el libro es de Juan。(4) 時間、日期、星期與季節：Hoy es lunes; son las tres de la tarde。(5) 事件、活動、派對的「舉辦地點」：¿Dónde es la boda? La fiesta es en mi casa。(6) 被動語態（ser + 過去分詞）：El libro fue escrito por Cervantes。",
+                                formula: "口訣：身分特徵材質屬，時間事件舉辦地（一律用 SER）"
+                            },
+                            {
+                                subtitle: "2. ESTAR 的 4 大核心使用時機（位置、狀態與結果）",
+                                desc: "(1) 具體人、建築物、城市的「地理位置」：Madrid está en el centro de España。(2) 情緒、健康與暫時性物理狀態：Estoy cansado / enfermo / contento。(3) 動作造成的「結果狀態」（estar + 過去分詞）：La puerta está abierta（門是開著的）；La ventana está rota（窗戶破了）。(4) 正在進行式（estar + 動名詞）：Estamos estudiando español。",
+                                formula: "口訣：位置情緒與健康，結果狀態進行式（一律用 ESTAR）"
+                            },
+                            {
+                                subtitle: "3. HAY (存在) vs. ESTAR (位置) 黃金區分法",
+                                desc: "Hay + 不定冠詞 (un/una) / 數字 / 複數名詞 / 數量詞（詢問未知事物是否存在，單複數永遠都是 hay）。Estar + 定冠詞 (el/la) / 所有格 (mi/tu) / 人名（詢問已知特定事物在哪裡）。",
+                                formula: "¿Hay un banco cerca? (附近有銀行嗎？) ｜ ¿Dónde está el banco Santander? (桑坦德銀行在哪裡？)"
+                            }
+                        ],
+                        vocabItems: [
+                            {
+                                term: "ser listo (聰明)  vs.  estar listo (準備好了)",
+                                meaning: "形容詞搭配 Ser 與 Estar 語意改變",
+                                es: "Juan es muy listo y ya está listo para el examen.",
+                                en: "Juan is very smart and is already ready for the exam.",
+                                zh: "胡安非常聰明，而且他已經為考試做好準備了。"
+                            },
+                            {
+                                term: "ser rico (有錢的)  vs.  estar rico (好吃的)",
+                                meaning: "描述財富本質 vs. 描述食物美味狀態",
+                                es: "Esta paella está riquísima, aunque no es de un restaurante rico.",
+                                en: "This paella is delicious, although it's not from a wealthy restaurant.",
+                                zh: "這份海鮮飯非常好吃，雖然它不是出自高級餐廳。"
+                            },
+                            {
+                                term: "ser atento (體貼有禮)  vs.  estar atento (專心注意)",
+                                meaning: "性格特質 vs. 當下專注狀態",
+                                es: "El camarero es muy atento; por favor, estad atentos a la explicación.",
+                                en: "The waiter is very attentive; please pay attention to the explanation.",
+                                zh: "服務生非常體貼；請大家專心聽講解。"
+                            },
+                            {
+                                term: "ser orgulloso (傲慢自大)  vs.  estar orgulloso de (以...為榮)",
+                                meaning: "負面性格 vs. 正面驕傲情緒",
+                                es: "Estamos muy orgullosos de tus logros académicos.",
+                                en: "We are very proud of your academic achievements.",
+                                zh: "我們為你的學術成就感到非常驕傲。"
+                            }
+                        ],
+                        examples: [
+                            {
+                                es: "En mi barrio hay dos farmacias, pero la farmacia de guardia está en la plaza.",
+                                en: "In my neighborhood there are two pharmacies, but the on-duty pharmacy is in the square.",
+                                zh: "在我的街區裡有兩家藥局，但值班藥局在廣場那裡。",
+                                note: "泛指存在用 hay dos farmacias；特指某家藥局的位置用 la farmacia... está。"
+                            }
+                        ],
+                        quiz: {
+                            question: "【DELE A1 真題模擬】問路時想問「請問這附近有地鐵站嗎？」，正確說法是？",
+                            options: ["¿Dónde está una estación de metro?", "¿Hay una estación de metro por aquí?", "¿Es una estación de metro cerca?"],
+                            answer: 1,
+                            explanation: "詢問未知事物「是否存在」，搭配不定冠詞 una，必須使用 Hay。"
+                        }
+                    },
+                    {
+                        id: "saber-conocer-poder",
+                        level: "A2",
+                        title: "Saber vs. Conocer vs. Poder 語意辨析（逐一舉例）",
+                        enTitle: "Saber vs. Conocer vs. Poder",
+                        summary: "中文都常翻成「會/知道」，但西班牙文嚴格區分「後天習得技能 (Saber)」、「認識人事地 (Conocer)」與「客觀條件允許 (Poder)」。",
+                        rules: [
+                            {
+                                subtitle: "1. 三大動詞核心分工公式",
+                                desc: "Saber + 原形動詞 = 具備某項後天技能；Saber + que = 知道某個資訊事實。Conocer + 人/地點/作品 = 認識、去過、熟悉。Poder + 原形動詞 = 客觀環境或身體條件允許做某事。",
+                                formula: "Yo sé (我知道) ｜ Yo conozco (我認識/去過) ｜ Yo puedo (我可以)"
+                            }
+                        ],
+                        vocabItems: [
+                            {
+                                term: "Saber + 原形動詞 (具備某項技能)",
+                                meaning: "會做某事（經由學習獲得的能力）",
+                                es: "Mi hermano pequeño ya sabe nadar y montar en bicicleta.",
+                                en: "My little brother already knows how to swim and ride a bicycle.",
+                                zh: "我弟弟已經會游泳和騎腳踏車了。"
+                            },
+                            {
+                                term: "Saber + que / 疑問詞 (知道某個資訊或事實)",
+                                meaning: "知曉消息、答案或原因",
+                                es: "¿Sabes a qué hora sale el último tren para Madrid?",
+                                en: "Do you know what time the last train to Madrid leaves?",
+                                zh: "你知道開往馬德里的末班車幾點發車嗎？"
+                            },
+                            {
+                                term: "Conocer + a 人 / 地點 / 事物",
+                                meaning: "認識某人、去過某個城市或熟悉某部作品",
+                                es: "Conozco muy bien Barcelona porque viví allí tres años.",
+                                en: "I know Barcelona very well because I lived there for three years.",
+                                zh: "我對巴塞隆納非常熟悉，因為我在那裡住了三年。"
+                            },
+                            {
+                                term: "Poder + 原形動詞 (客觀條件或體力允許)",
+                                meaning: "能夠、可以做某事（與技能無關，強調當下條件）",
+                                es: "Sé conducir, pero hoy no puedo conducir porque tengo el brazo roto.",
+                                en: "I know how to drive, but today I cannot drive because my arm is broken.",
+                                zh: "我會開車，但今天我不能開車，因為我的手臂骨折了。"
+                            }
+                        ],
+                        examples: [
+                            {
+                                es: "¿Conoces a la nueva profesora? No la conozco todavía, pero sé que es de Colombia.",
+                                en: "Do you know the new teacher? I don't know her yet, but I know she is from Colombia.",
+                                zh: "你認識新老師嗎？我還不認識她，但我知道她來自哥倫比亞。",
+                                note: "認識人用 conocer (+ a)；知道某個資訊事實用 saber (+ que)。"
+                            }
+                        ],
+                        quiz: {
+                            question: "【DELE A2 真題模擬】翻譯：「我會說法文，但這裡太吵了我聽不到你說話。」",
+                            options: [
+                                "Conozco hablar francés, pero no sé oírte.",
+                                "Sé hablar francés, pero no puedo oírte.",
+                                "Puedo hablar francés, pero no conozco oírte."
+                            ],
+                            answer: 1,
+                            explanation: "說語言是習得技能用 Sé hablar；環境太吵導致客觀無法聽到用 no puedo oírte。"
+                        }
+                    },
+                    {
+                        id: "gustar-family-verbs",
+                        level: "A2",
+                        title: "Gustar 類逆向動詞家族（10大高頻動詞逐一造句）",
+                        enTitle: "Verbs Like Gustar (Each Verb with Dedicated Example)",
+                        summary: "這類動詞以「事物」為主詞（決定動詞單複數），以「人 (me/te/le/nos/os/les)」為間接受詞。下方為您逐一列出每個動詞並附上專屬例句！",
+                        rules: [
+                            {
+                                subtitle: "1. 逆向動詞結構公式",
+                                desc: "(A mí) me / (A ti) te / (A él/ella/Ud.) le / (A nosotros) nos / (A vosotros) os / (A ellos/Uds.) les + 動詞單數（接單數名詞或原形動詞）或 動詞複數（接複數名詞）。",
+                                formula: "Me gusta el café. (單數) ｜ Me gustan los libros. (複數) ｜ Me gusta leer. (原形動詞用單數)"
+                            }
+                        ],
+                        vocabItems: [
+                            {
+                                term: "Encantar (非常喜歡 / 熱愛)",
+                                meaning: "程度比 gustar 更強烈的喜愛",
+                                es: "A mis hijos les encantan los animales del zoológico.",
+                                en: "My children love the animals at the zoo.",
+                                zh: "我的孩子們非常喜歡動物園裡的動物。"
+                            },
+                            {
+                                term: "Apetecer (現在想吃 / 想做某事)",
+                                meaning: "表達當下的興致或食慾（DELE 口說超高頻）",
+                                es: "Hace mucho calor, ¿te apetece tomar un helado?",
+                                en: "It's very hot, do you feel like having an ice cream?",
+                                zh: "天氣好熱，你想吃個冰淇淋嗎？"
+                            },
+                            {
+                                term: "Doler (o→ue) (感到疼痛)",
+                                meaning: "表達身體某部位疼痛（搭配定冠詞而非所有格）",
+                                es: "Me duele mucho la garganta y me duelen los oídos.",
+                                en: "My throat hurts a lot and my ears hurt.",
+                                zh: "我的喉嚨非常痛，而且我的耳朵也很痛。"
+                            },
+                            {
+                                term: "Quedar (剩下 / 衣服穿起來合身)",
+                                meaning: "剩餘數量或服飾適合程度",
+                                es: "Esta camisa azul te queda genial, pero solo nos quedan diez minutos.",
+                                en: "This blue shirt looks great on you, but we only have ten minutes left.",
+                                zh: "這件藍襯衫你穿起來超好看，但我們只剩下十分鐘了。"
+                            },
+                            {
+                                term: "Faltar (缺少 / 還差...)",
+                                meaning: "缺乏某物或距離某目標還差多少",
+                                es: "Nos faltan dos páginas para terminar el informe.",
+                                en: "We have two pages left to finish the report.",
+                                zh: "我們還差兩頁就完成報告了。"
+                            },
+                            {
+                                term: "Sobrar (多出來 / 綽綽有餘)",
+                                meaning: "與 faltar 相反，表示過剩或有餘裕",
+                                es: "No compres más pan, que todavía nos sobran tres barras.",
+                                en: "Don't buy more bread, we still have three loaves left over.",
+                                zh: "別再買麵包了，我們還多出三條呢。"
+                            },
+                            {
+                                term: "Molestar (打擾 / 令人厭煩)",
+                                meaning: "某事物或行為讓人感到不快",
+                                es: "Perdona, ¿te molesta si abro un poco la ventana?",
+                                en: "Excuse me, do you mind if I open the window a bit?",
+                                zh: "不好意思，你介意我把窗戶開一點嗎？"
+                            },
+                            {
+                                term: "Importar (在乎 / 介意 / 重要)",
+                                meaning: "對某事感到重要或請求對方幫忙",
+                                es: "No me importa esperar; ¿te importaría ayudarme con esta maleta?",
+                                en: "I don't mind waiting; would you mind helping me with this suitcase?",
+                                zh: "我不介意等；你介意幫我拿一下這個行李箱嗎？"
+                            },
+                            {
+                                term: "Parecer (覺得 / 看起來似乎)",
+                                meaning: "詢問或表達個人看法",
+                                es: "¿Qué te parece la idea de viajar a Perú este verano?",
+                                en: "What do you think of the idea of traveling to Peru this summer?",
+                                zh: "你覺得今年夏天去秘魯旅行這個主意怎麼樣？"
+                            },
+                            {
+                                term: "Dar igual (無所謂 / 都一樣)",
+                                meaning: "對兩種選擇沒有偏好",
+                                es: "A mí me da igual comer pizza o pasta hoy.",
+                                en: "I don't care whether we eat pizza or pasta today.",
+                                zh: "對我來說今天吃披薩或義大利麵都無所謂。"
+                            }
+                        ],
+                        examples: [
+                            {
+                                es: "A mí me interesa mucho la historia de España, por eso leo muchos libros.",
+                                en: "I am very interested in Spanish history, that's why I read many books.",
+                                zh: "我對西班牙歷史非常感興趣，所以我讀了很多書。",
+                                note: "強調第一人稱時用 A mí me interesa，絕對不能說 Yo me interesa。"
+                            }
+                        ],
+                        quiz: {
+                            question: "【DELE A2 真題模擬】表達「我父母非常喜歡這部電影 (a mis padres / encantar / esta película)」：",
+                            options: [
+                                "Mis padres encantan esta película.",
+                                "A mis padres les encanta esta película.",
+                                "A mis padres les encantan esta película."
+                            ],
+                            answer: 1,
+                            explanation: "主詞是單數的 esta película，故動詞用單數 encanta；對象是複數的 mis padres，間接受詞用 les。"
+                        }
+                    },
+                    {
+                        id: "high-frequency-multi-verbs",
+                        level: "B1",
+                        title: "檢定超高頻多義動詞與變化動詞大全 (Quedar / Ponerse / Volverse...)",
+                        enTitle: "High-Frequency Multi-Meaning & Verbs of Change",
+                        summary: "DELE 閱讀與聽力中出現頻率最高的「萬用核心動詞」與「狀態變化動詞」，每個用法均配專屬三語例句。",
+                        rules: [
+                            {
+                                subtitle: "1. 西班牙文四大「變得...」動詞區分",
+                                desc: "ponerse + 形容詞 = 情緒或身體的「暫時性」變化（如變緊張、臉紅）。volverse + 形容詞/名詞 = 性格或本質的「長期/劇烈」轉變（如變瘋狂、變傲慢）。hacerse + 職業/宗教/形容詞 = 透過「個人努力或時間推移」變成（如成為醫生、變有錢）。quedarse + 形容詞/分詞 = 因某事影響而「陷入某種狀態」（如變啞口無言、變單身、變失明）。",
+                                formula: "Se puso rojo. (臉紅了) ｜ Se volvió loco. (變瘋了) ｜ Se hizo rico. (致富了) ｜ Se quedó sorprendido. (驚呆了)"
+                            }
+                        ],
+                        vocabItems: [
+                            {
+                                term: "Quedar + 時間/地點 (約見面)",
+                                meaning: "與某人約定見面的時間與地點（生活超高頻）",
+                                es: "He quedado con Ana a las seis en la puerta del metro.",
+                                en: "I have arranged to meet Ana at six at the subway entrance.",
+                                zh: "我跟安娜約好六點在地鐵站門口見面。"
+                            },
+                            {
+                                term: "Quedarse + 地點 (留下來 / 待在某處)",
+                                meaning: "反身形式，表示停留在某個地方不走",
+                                es: "Como llueve mucho, hoy nos quedamos en casa viendo películas.",
+                                en: "Since it's raining a lot, today we are staying home watching movies.",
+                                zh: "因為雨下很大，今天我們就待在家裡看電影。"
+                            },
+                            {
+                                term: "Quedarse + 狀態形容詞 (陷入某種狀態)",
+                                meaning: "因外部事件導致的結果狀態（如驚呆、失業）",
+                                es: "Cuando escuchó la noticia, se quedó sin palabras.",
+                                en: "When he heard the news, he was left speechless.",
+                                zh: "當他聽到這個消息時，他驚訝得說不出話來。"
+                            },
+                            {
+                                term: "Ponerse a + 原形動詞 (開始做某事)",
+                                meaning: "突然或著手開始進行某個動作",
+                                es: "En cuanto llegó a casa, se puso a estudiar para el examen.",
+                                en: "As soon as he got home, he started studying for the exam.",
+                                zh: "他一回到家，就開始為考試複習。"
+                            },
+                            {
+                                term: "Hacerse + 職業/狀態 (經由努力或時間成為...)",
+                                meaning: "表示主動追求或自然演變的身分變化",
+                                es: "Estudió diez años y finalmente se hizo cirujano.",
+                                en: "He studied for ten years and finally became a surgeon.",
+                                zh: "他讀了十年書，最終成為了一名外科醫生。"
+                            },
+                            {
+                                term: "Llevarse bien / mal con (與某人相處融洽/不好)",
+                                meaning: "人際關係好壞的固定搭配（DELE 口說必用）",
+                                es: "Me llevo fenomenal con todos mis compañeros de trabajo.",
+                                en: "I get along great with all my coworkers.",
+                                zh: "我跟所有同事都相處得非常融洽。"
+                            },
+                            {
+                                term: "Echar de menos a alguien/algo (想念某人/某物)",
+                                meaning: "西班牙本土最道地的「想念」表達（拉美常用 extrañar）",
+                                es: "Cuando vivo en el extranjero, echo mucho de menos la comida de mi país.",
+                                en: "When I live abroad, I really miss the food from my country.",
+                                zh: "當我住在國外時，我非常想念家鄉的食物。"
+                            },
+                            {
+                                term: "Darse cuenta de (意識到 / 突然發現)",
+                                meaning: "注意介系詞 de 絕對不能省略！",
+                                es: "Me di cuenta de que había dejado el móvil en el taxi.",
+                                en: "I realized that I had left my cell phone in the taxi.",
+                                zh: "我突然發現我把手機忘在計程車上了。"
+                            }
+                        ],
+                        examples: [
+                            {
+                                es: "Al principio era muy tímido, pero con los años se volvió muy extrovertido y se hizo un gran líder.",
+                                en: "At first he was very shy, but over the years he became very extroverted and became a great leader.",
+                                zh: "起初他非常害羞，但隨著歲月流逝，他變得非常外向，並成為了一位偉大的領袖。",
+                                note: "volverse extrovertido (性格徹底轉變) + hacerse un gran líder (成為某種身分)。"
+                            }
+                        ],
+                        quiz: {
+                            question: "【DELE B1 真題模擬】翻譯：「聽到這個消息時，所有人都驚呆了 (quedarse sorprendido)」。",
+                            options: [
+                                "Todos se pusieron sorprendidos.",
+                                "Todos se quedaron sorprendidos.",
+                                "Todos se hicieron sorprendidos."
+                            ],
+                            answer: 1,
+                            explanation: "因外部消息衝擊而陷入驚訝的結果狀態，固定使用 quedarse + 過去分詞/形容詞。"
+                        }
+                    }
+                ]
+            },
+            {
+                categoryId: "cat-indicative-tenses",
+                categoryTitle: "單元三：直陳式時態系統全攻略 (Indicativo)",
+                categoryEn: "Complete Indicative Mood Tenses",
+                level: "A1-B2",
+                levelBadge: "A1-B2 時態核心",
+                topics: [
+                    {
+                        id: "presente-gerundio",
+                        level: "A1",
+                        title: "直陳式現在時 (五大不規則分類) 與正在進行式",
+                        enTitle: "Present Indicative Irregulars & Present Progressive",
+                        summary: "完整收錄直陳式現在時規則字尾表、五大不規則變位模型，以及 Estar + 動名詞 (-ando / -iendo / -yendo) 進行式完整變位與不規則清單。",
+                        tables: [
+                            {
+                                title: "直陳式現在時規則變位字尾表 (Regular Endings)",
+                                headers: ["人稱", "-AR 結尾 (hablar)", "-ER 結尾 (comer)", "-IR 結尾 (vivir)"],
+                                rows: [
+                                    ["yo", "hablo (-o)", "como (-o)", "vivo (-o)"],
+                                    ["tú", "hablas (-as)", "comes (-es)", "vives (-es)"],
+                                    ["él / ella / usted", "habla (-a)", "come (-e)", "vive (-e)"],
+                                    ["nosotros/as", "hablamos (-amos)", "comemos (-emos)", "vivimos (-imos)"],
+                                    ["vosotros/as", "habláis (-áis)", "coméis (-éis)", "vivís (-ís)"],
+                                    ["ellos / ellas / ustedes", "hablan (-an)", "comen (-en)", "viven (-en)"]
+                                ]
+                            },
+                            {
+                                title: "DELE 必背完全不規則動詞現在時變位表",
+                                headers: ["原形動詞", "yo", "tú", "él/ella/Ud.", "nosotros", "vosotros", "ellos/ellas/Uds."],
+                                rows: [
+                                    ["ir (去)", "voy", "vas", "va", "vamos", "vais", "van"],
+                                    ["tener (有)", "tengo", "tienes", "tiene", "tenemos", "tenéis", "tienen"],
+                                    ["venir (來)", "vengo", "vienes", "viene", "venimos", "venís", "vienen"],
+                                    ["decir (說)", "digo", "dices", "dice", "decimos", "decís", "dicen"],
+                                    ["oír (聽見)", "oigo", "oyes", "oye", "oímos", "oís", "oyen"]
+                                ]
+                            }
+                        ],
+                        rules: [
+                            {
+                                subtitle: "1. 現在時五大不規則類型詳解",
+                                desc: "(1) 第一人稱單數 (yo) 加 -go：tengo, vengo, salgo, pongo, hago, digo, traigo, caigo, oigo。(2) Yo 變 -zco（母音 + cer/cir 結尾）：conozco, traduzco, conduzco, parezco, ofrezco。(3) 字根母音變化（靴子動詞，nosotros 與 vosotros 不變！）：e→ie (querer, empezar, pensar, entender)、o→ue (poder, volver, dormir, encontrar)、e→i (pedir, seguir, repetir, servir)。(4) -uir 結尾加 y：construyo, incluyo, destruyo。(5) 完全不規則：ser, ir, estar, haber, saber (yo sé), dar (yo doy), ver (yo veo)。",
+                                formula: "靴子動詞鐵律：nosotros 與 vosotros 永遠保持原字根母音（如 queremos, podemos, pedimos）！"
+                            },
+                            {
+                                subtitle: "2. 正在進行式 (Estar + Gerundio) 構成規則",
+                                desc: "-ar 動詞字尾改 -ando（hablando）；-er / -ir 動詞字尾改 -iendo（comiendo, viviendo）。不規則動名詞：(a) 字根以母音結尾改 -yendo：leer → leyendo, oír → oyendo, traer → trayendo, ir → yendo。(b) -ir 變母音動詞動名詞也變母音（o→u, e→i）：dormir → durmiendo, morir → muriendo, pedir → pidiendo, decir → diciendo, venir → viniendo。",
+                                formula: "Estamos leyendo el periódico mientras ellos están durmiendo."
+                            }
+                        ],
+                        vocabItems: [
+                            {
+                                term: "Yo -go 類：tener / poner / salir / hacer / traer",
+                                meaning: "第一人稱單數字尾加 -go",
+                                es: "Yo siempre salgo de casa a las ocho y traigo el almuerzo.",
+                                en: "I always leave home at eight and bring lunch.",
+                                zh: "我總是八點出門，並且帶著午餐。"
+                            },
+                            {
+                                term: "Yo -zco 類：conocer / conducir / traducir",
+                                meaning: "-cer / -cir 結尾動詞，yo 變為 -zco",
+                                es: "Yo conduzco con cuidado y traduzco textos legales.",
+                                en: "I drive carefully and translate legal texts.",
+                                zh: "我小心開車，而且我翻譯法律文件。"
+                            },
+                            {
+                                term: "動名詞不規則：leer → leyendo / dormir → durmiendo",
+                                meaning: "母音字根用 -yendo；-ir 變母音動詞 o→u / e→i",
+                                es: "Estoy leyendo un libro mientras el bebé está durmiendo.",
+                                en: "I am reading a book while the baby is sleeping.",
+                                zh: "我正在看一本書，同時寶寶正在睡覺。"
+                            }
+                        ],
+                        examples: [
+                            {
+                                es: "Aunque nosotros queremos ir al cine hoy, no podemos porque tenemos mucho trabajo.",
+                                en: "Although we want to go to the cinema today, we cannot because we have a lot of work.",
+                                zh: "雖然我們今天想去電影院，但我們不能去，因為我們有很多工作。",
+                                note: "nosotros 人稱不變母音（queremos, podemos），這是初學者最常寫錯的考點。"
+                            }
+                        ],
+                        quiz: {
+                            question: "【DELE A1 真題模擬】選出動詞「讀 (leer)」與「睡覺 (dormir)」的正確動名詞形式：",
+                            options: ["leiendo / dormiendo", "leyendo / durmiendo", "leyendo / dormiendo"],
+                            answer: 1,
+                            explanation: "leer 字根以母音結尾改用 -yendo (leyendo)；dormir 為 -ir 變母音動詞，動名詞 o 變 u (durmiendo)。"
+                        }
+                    },
+                    {
+                        id: "preterito-perfecto-vs-indefinido",
+                        level: "A2",
+                        title: "現在完成時 vs. 簡單過去時（變位全表與時間標誌詞對決）",
+                        enTitle: "Present Perfect vs. Preterite (Conjugation & Time Markers)",
+                        summary: "DELE A2/B1 核心考點：完整列出現在完成時助動詞與 12 大不規則過去分詞、簡單過去時規則與不規則字根全表，以及時間標誌詞判斷鐵律。",
+                        tables: [
+                            {
+                                title: "簡單過去時 (Pretérito Indefinido) 規則與不規則字根變位表",
+                                headers: ["人稱", "-AR 規則字尾", "-ER / -IR 規則字尾", "強變化不規則字尾 (tuv-, estuv-, pud-, hic-, dij-, vin-, pus-)"],
+                                rows: [
+                                    ["yo", "-é (hablé)", "-í (comí / viví)", "-e (tuve / estuve / hice / dije)"],
+                                    ["tú", "-aste (hablaste)", "-iste (comiste / viviste)", "-iste (tuviste / estuviste / hiciste)"],
+                                    ["él / ella / usted", "-ó (habló)", "-ió (comió / vivió)", "-o (tuvo / estuvo / hizo / dijo)"],
+                                    ["nosotros/as", "-amos (hablamos)", "-imos (comimos / vivimos)", "-imos (tuvimos / estuvimos / hicimos)"],
+                                    ["vosotros/as", "-asteis (hablasteis)", "-isteis (comisteis)", "-isteis (tuvisteis / estuvisteis)"],
+                                    ["ellos / ellas / ustedes", "-aron (hablaron)", "-ieron (comieron / vivieron)", "-ieron (tuvieron / hicieron) ｜ j 字根用 -eron (dijeron, trajeron)"]
+                                ]
+                            }
+                        ],
+                        rules: [
+                            {
+                                subtitle: "1. 現在完成時 (Pretérito Perfecto) 構成與 12 大不規則過去分詞",
+                                desc: "構成：haber 現在時 (he, has, ha, hemos, habéis, han) + 過去分詞 (-ado / -ido)。DELE 必背 12 大不規則過去分詞：abrir → abierto、cubrir → cubierto、decir → dicho、escribir → escrito、hacer → hecho、morir → muerto、poner → puesto、resolver → resuelto、romper → roto、satisfacer → satisfecho、ver → visto、volver → vuelto。",
+                                formula: "注意：複合動詞規則相同（如 devolver → devuelto, descubrir → descubierto, proponer → propuesto）！"
+                            },
+                            {
+                                subtitle: "2. 現在完成時 (未結束時間) vs. 簡單過去時 (已結束時間)",
+                                desc: "現在完成時搭配「說話當下尚未結束的時間段」（hoy, esta semana, este mes, este año）或「人生經驗」（alguna vez, nunca, ya, todavía no）。簡單過去時搭配「已經完全結束的過去時間點」（ayer, anoche, el lunes pasado, en 2020, hace tres días）。",
+                                formula: "Esta semana he ido tres veces. (這週還沒過完) ｜ La semana pasada fui tres veces. (上週已結束)"
+                            }
+                        ],
+                        vocabItems: [
+                            {
+                                term: "hoy / esta mañana / esta semana / este año",
+                                meaning: "未結束時間段標誌詞 → 搭配「現在完成時」",
+                                es: "Esta mañana he desayunado café con tostadas.",
+                                en: "This morning I had coffee with toast for breakfast.",
+                                zh: "今天早上我早餐喝了咖啡配烤吐司。"
+                            },
+                            {
+                                term: "ya / todavía no / alguna vez / nunca",
+                                meaning: "人生經驗與截至目前狀態 → 搭配「現在完成時」",
+                                es: "¿Has estado alguna vez en América Latina? Todavía no he ido.",
+                                en: "Have you ever been to Latin America? I haven't gone yet.",
+                                zh: "你曾經去過拉丁美洲嗎？我還沒去過。"
+                            },
+                            {
+                                term: "ayer / anoche / el lunes pasado / hace dos días",
+                                meaning: "已結束時間點標誌詞 → 搭配「簡單過去時」",
+                                es: "Anoche cenamos en un restaurante mexicano muy bueno.",
+                                en: "Last night we had dinner at a very good Mexican restaurant.",
+                                zh: "昨晚我們在一家非常棒的墨西哥餐廳吃了晚餐。"
+                            }
+                        ],
+                        examples: [
+                            {
+                                es: "Este año hemos viajado a México, pero el año pasado fuimos a Argentina.",
+                                en: "This year we have traveled to Mexico, but last year we went to Argentina.",
+                                zh: "今年我們去了墨西哥旅行，但去年我們去了阿根廷。",
+                                note: "Este año (今年尚未結束) 用 hemos viajado；el año pasado (去年已結束) 用 fuimos。"
+                            }
+                        ],
+                        quiz: {
+                            question: "【DELE A2 真題模擬】根據時間標誌詞選出正確動詞：「兩天前我們收到了一封重要信件 (hace dos días / recibir)」。",
+                            options: ["Hace dos días hemos recibido una carta.", "Hace dos días recibimos una carta.", "Hace dos días recibíamos una carta."],
+                            answer: 1,
+                            explanation: "hace + 時間 (兩天前) 代表明確已結束的過去時間點，必須使用簡單過去時 recibimos。"
+                        }
+                    },
+                    {
+                        id: "indefinido-imperfecto-pluscuamperfecto",
+                        level: "B1",
+                        title: "敘事過去三大時態整合：簡單過去、未完成與過去完成時",
+                        enTitle: "Narrative Past Tenses: Preterite, Imperfect & Pluperfect",
+                        summary: "DELE B1 寫作與閱讀核心能力：完整掌握過去未完成時規則與三大不規則變位（ir, ser, ver），以及講述故事時三大過去時態的精準配合。",
+                        tables: [
+                            {
+                                title: "過去未完成時 (Pretérito Imperfecto) 完整變位表",
+                                headers: ["人稱", "-AR 規則 (-aba)", "-ER / -IR 規則 (-ía)", "不規則 1: IR (去)", "不規則 2: SER (是)", "不規則 3: VER (看)"],
+                                rows: [
+                                    ["yo", "hablaba", "comía / vivía", "iba", "era", "veía"],
+                                    ["tú", "hablabas", "comías / vivías", "ibas", "eras", "veías"],
+                                    ["él / ella / usted", "hablaba", "comía / vivía", "iba", "era", "veía"],
+                                    ["nosotros/as", "hablábamos", "comíamos / vivíamos", "íbamos", "éramos", "veíamos"],
+                                    ["vosotros/as", "hablabais", "comíais / vivíais", "ibais", "erais", "veíais"],
+                                    ["ellos / ellas / ustedes", "hablaban", "comían / vivían", "iban", "eran", "veían"]
+                                ]
+                            }
+                        ],
+                        rules: [
+                            {
+                                subtitle: "1. 三大過去時態分工模型",
+                                desc: "(1) 過去未完成時 (Imperfecto)：描述當時的天氣、時間、年齡、人物外貌性格、正在進行的背景或過去習慣（習慣搭配 siempre, todos los días, de niño, antes）。(2) 簡單過去時 (Indefinido)：推動劇情的單次動作、突然發生的事件、有明確起訖的時間段。(3) 過去完成時 (Pluscuamperfecto：había/habías/había/habíamos/habíais/habían + 過去分詞)：在過去某動作之前就已經發生的事（過去的過去）。",
+                                formula: "Cuando llegué (Indefinido), llovía mucho (Imperfecto) y mi amigo ya se había ido (Pluscuamperfecto)."
+                            },
+                            {
+                                subtitle: "2. 動詞在 Indefinido 與 Imperfecto 中的語意微妙變化",
+                                desc: "部分動詞在兩個過去時態中翻譯不同：conocer（Imperfecto: 原本就認識 vs Indefinido: 初次結識）；saber（Imperfecto: 原本就知道 vs Indefinido: 突然得知/獲悉）；querer（Imperfecto: 想要 vs Indefinido: 嘗試去做 / no quiso = 拒絕做）；poder（Imperfecto: 有能力 vs Indefinido: 成功辦到 / no pudo = 沒能辦到）。",
+                                formula: "Ayer conocí a Pedro en la fiesta, pero ya conocía a su hermana desde hace años."
+                            }
+                        ],
+                        vocabItems: [
+                            {
+                                term: "Conocer：conocía (原本認識) vs. conocí (初次結識)",
+                                meaning: "過去未完成時表狀態 vs. 簡單過去時表動作起點",
+                                es: "Conocí a mi marido en 2018, pero ya conocía a su familia de antes.",
+                                en: "I met my husband in 2018, but I already knew his family from before.",
+                                zh: "我在 2018 年初次結識我丈夫，但我之前就已經認識他的家人了。"
+                            },
+                            {
+                                term: "Saber：sabía (原本知道) vs. supe (突然得知/獲悉)",
+                                meaning: "狀態知曉 vs. 接到消息的瞬間",
+                                es: "Cuando supe la verdad, me di cuenta de que él ya lo sabía todo.",
+                                en: "When I found out the truth, I realized that he already knew everything.",
+                                zh: "當我得知真相時，我意識到他早就知道這一切了。"
+                            },
+                            {
+                                term: "No querer：no quería (當時不想) vs. no quiso (當時拒絕)",
+                                meaning: "內心意願狀態 vs. 明確拒絕的行為",
+                                es: "Le ofrecí ayuda, pero no quiso aceptarla porque estaba enfadado.",
+                                en: "I offered him help, but he refused to accept it because he was angry.",
+                                zh: "我主動提出幫他，但他因為生氣而拒絕接受。"
+                            }
+                        ],
+                        examples: [
+                            {
+                                es: "Eran las diez de la noche, hacía mucho frío y yo caminaba por la calle cuando me di cuenta de que había olvidado mis llaves.",
+                                en: "It was ten at night, it was very cold, and I was walking down the street when I realized that I had forgotten my keys.",
+                                zh: "當時是晚上十點，天氣非常冷，我正走在街上，這時我突然發現我把鑰匙忘在家里了。",
+                                note: "Eran, hacía, caminaba 為三大背景 (Imperfecto)；me di cuenta 為突然意識到的動作 (Indefinido)；había olvidado 為出門前就已發生的事 (Pluscuamperfecto)。"
+                            },
+                            {
+                                es: "De pequeña vivía en un pueblo tranquilo, pero en 2015 nos mudamos a la capital.",
+                                en: "When I was little I lived in a quiet town, but in 2015 we moved to the capital.",
+                                zh: "小時候我住在一個寧靜的小鎮，但在 2015 年我們搬到了首都。",
+                                note: "De pequeña (小時候的持續狀態) 用 vivía；en 2015 (特定年份的單次事件) 用 nos mudamos。"
+                            }
+                        ],
+                        quiz: {
+                            question: "【DELE B1 真題模擬】完成敘事句：「當我們抵達機場時，飛機已經起飛了 (llegar / despegar)」。",
+                            options: [
+                                "Cuando llegábamos al aeropuerto, el avión ya despegó.",
+                                "Cuando llegamos al aeropuerto, el avión ya había despegado.",
+                                "Cuando llegamos al aeropuerto, el avión ya despegaba."
+                            ],
+                            answer: 1,
+                            explanation: "抵達 (llegamos) 是過去事件；飛機起飛發生在抵達之前（過去的過去），必須用過去完成時 había despegado。"
+                        }
+                    },
+                    {
+                        id: "futuro-condicional-compuesto",
+                        level: "B1",
+                        title: "將來時、條件式及其「推測」與「完成式」高階用法",
+                        enTitle: "Future & Conditional Tenses (Probability & Perfect Forms)",
+                        summary: "DELE B1/B2 經典考題：完整收錄簡單將來時與簡單條件式共用的 12 大不規則字根表，以及母語者最常使用的「推測」功能。",
+                        tables: [
+                            {
+                                title: "簡單將來時 (Futuro) 與簡單條件式 (Condicional) 變位與共用不規則字根",
+                                headers: ["人稱", "簡單將來時字尾 (接在原形動詞後)", "簡單條件式字尾 (接在原形動詞後)", "12 大共用不規則字根 (接相同字尾)"],
+                                rows: [
+                                    ["yo", "-é (hablaré)", "-ía (hablaría)", "tener → tendr- ｜ poner → pondr-"],
+                                    ["tú", "-ás (hablarás)", "-ías (hablarías)", "salir → saldr- ｜ venir → vendr-"],
+                                    ["él / ella / usted", "-á (hablará)", "-ía (hablaría)", "valer → valdr- ｜ poder → podr-"],
+                                    ["nosotros/as", "-emos (hablaremos)", "-íamos (hablaríamos)", "saber → sabr- ｜ caber → cabr-"],
+                                    ["vosotros/as", "-éis (hablaréis)", "-íais (hablaríais)", "haber → habr- ｜ querer → querr-"],
+                                    ["ellos / ellas / ustedes", "-án (hablarán)", "-ían (hablarían)", "hacer → har- ｜ decir → dir-"]
+                                ]
+                            }
+                        ],
+                        rules: [
+                            {
+                                subtitle: "1. 推測用法 (Futuro y Condicional de Probabilidad)",
+                                desc: "對「現在」進行猜測（大概、可能...）→ 用簡單將來時。對「過去」進行猜測（當時大概...）→ 用簡單條件式。對「剛剛發生的過去」進行推測 → 用將來完成時 (habrá + 過去分詞)。",
+                                formula: "¿Dónde estará Juan? Estará en casa. (胡安現在大概在家) ｜ Ayer no vino; estaría enfermo. (昨天他沒來，當時大概生病了)"
+                            },
+                            {
+                                subtitle: "2. 條件式的禮貌請求、建議與完成式遺憾",
+                                desc: "簡單條件式用於禮貌請求（¿Podrías ayudarme?）、給建議（Yo en tu lugar estudiaría más）。條件完成時（habría + 過去分詞）用於表達過去沒做成的事（Habría ido, pero no tuve tiempo 我本來會去的，但沒時間）。",
+                                formula: "Yo que tú, hablaría con el profesor antes del examen. (如果我是你，我會在考試前跟老師談談)"
+                            }
+                        ],
+                        examples: [
+                            {
+                                es: "No contesta al teléfono; supongo que estará conduciendo. Ayer tampoco vino, tendría mucho trabajo.",
+                                en: "He's not answering the phone; I suppose he is probably driving. Yesterday he didn't come either; he probably had a lot of work.",
+                                zh: "他沒接電話；我猜他現在大概正在開車。昨天他也沒來，當時大概有很多工作吧。",
+                                note: "estará conduciendo 推測現在；tendría 推測昨天（過去）。"
+                            },
+                            {
+                                es: "Para el próximo mes ya habremos terminado el curso de español.",
+                                en: "By next month we will have already finished the Spanish course.",
+                                zh: "到下個月為止，我們就已經完成這門西班牙文課程了。",
+                                note: "Para + 未來時間點，常搭配將來完成時 (habremos terminado)。"
+                            }
+                        ],
+                        quiz: {
+                            question: "【DELE B2 真題模擬】對話：「- 昨天派對來了多少人？ - 我不知道，當時大概有五十人左右吧 (haber)」。",
+                            options: ["No sé, habría unas cincuenta personas.", "No sé, habrá unas cincuenta personas.", "No sé, hubo unas cincuenta personas."],
+                            answer: 0,
+                            explanation: "針對「昨天（過去）」的事情進行不確定的數量推測，必須使用簡單條件式 habría。"
+                        }
+                    }
+                ]
+            },
+            {
+                categoryId: "cat-periphrasis-prepositions",
+                categoryTitle: "單元四：高頻動詞片語、介系詞支配與慣用成語庫",
+                categoryEn: "Verbal Periphrases, Preposition Collocations & High-Frequency Idioms",
+                level: "B1-B2",
+                levelBadge: "B1-B2 高頻片語大全",
+                topics: [
+                    {
+                        id: "perifrasis-verbales-completo",
+                        level: "B1",
+                        title: "檢定必考 10 大動詞片語 (Perífrasis Verbales 一對一例句)",
+                        enTitle: "10 Essential Verbal Periphrases with Examples",
+                        summary: "DELE 閱讀與語法測驗（Uso de la lengua）最愛考「動詞 + 固定介系詞 + 原形動詞/動名詞」的意義與結構，下方逐一列出並附專屬例句。",
+                        rules: [
+                            {
+                                subtitle: "1. 動詞片語結構總則",
+                                desc: "第一個動詞（助動詞）隨主詞人稱與時態變位，第二個動詞（主要動作）保持原形動詞、動名詞或過去分詞不變。",
+                                formula: "Acabo de llegar. (我剛到) ｜ Llevo dos años estudiando. (我學了兩年)"
+                            }
+                        ],
+                        vocabItems: [
+                            {
+                                term: "Acabar de + 原形動詞 (剛剛才做完某事)",
+                                meaning: "表達動作在極短時間前剛完成（常用現在時或未完成時）",
+                                es: "Perdona el retraso, acabo de salir de una reunión importante.",
+                                en: "Sorry for the delay, I just got out of an important meeting.",
+                                zh: "抱歉遲到了，我剛剛才結束一個重要會議。"
+                            },
+                            {
+                                term: "Volver a + 原形動詞 (再次做某事)",
+                                meaning: "取代英文的 again，西班牙文習慣用 volver a",
+                                es: "La película me gustó tanto que quiero volver a verla.",
+                                en: "I liked the movie so much that I want to watch it again.",
+                                zh: "這部電影我太喜歡了，我想再看一次。"
+                            },
+                            {
+                                term: "Dejar de + 原形動詞 (停止 / 戒掉做某事)",
+                                meaning: "中斷某個習慣或正在進行的動作",
+                                es: "Mi padre dejó de fumar hace cinco años y ahora se siente mucho mejor.",
+                                en: "My father quit smoking five years ago and now feels much better.",
+                                zh: "我父親五年前戒菸了，現在感覺好多了。"
+                            },
+                            {
+                                term: "Echarse a + 原形動詞 (突然開始哭 / 笑 / 跑)",
+                                meaning: "表達情緒或動作突然爆發（常接 llorar, reír, correr）",
+                                es: "Al abrir el regalo, la niña se echó a llorar de alegría.",
+                                en: "Upon opening the gift, the girl burst into tears of joy.",
+                                zh: "一打開禮物，小女孩高興得突然哭了出來。"
+                            },
+                            {
+                                term: "Llegar a + 原形動詞 (最終竟然 / 成功達到...)",
+                                meaning: "經過漫長過程後達成某種結果",
+                                es: "Trabajó muy duro y llegó a ser el director general de la empresa.",
+                                en: "He worked very hard and eventually became the CEO of the company.",
+                                zh: "他非常努力工作，最終當上了公司的總經理。"
+                            },
+                            {
+                                term: "Llevar + 時間 + 動名詞 (已經持續做某事多久)",
+                                meaning: "強調從過去持續到現在的動作時長",
+                                es: "Llevo tres años viviendo en Madrid y me encanta la ciudad.",
+                                en: "I have been living in Madrid for three years and I love the city.",
+                                zh: "我住在馬德里已經三年了，我非常喜歡這座城市。"
+                            },
+                            {
+                                term: "Llevar + 時間 + sin + 原形動詞 (已經多久沒做某事)",
+                                meaning: "Llevar 的否定形式！絕對不能用 no + 動名詞",
+                                es: "Llevo dos semanas sin ver a mis amigos porque tengo exámenes.",
+                                en: "I haven't seen my friends for two weeks because I have exams.",
+                                zh: "因為要考試，我已經兩週沒見到我的朋友們了。"
+                            },
+                            {
+                                term: "Seguir / Continuar + 動名詞 (繼續 / 仍然在...)",
+                                meaning: "動作沒有中斷，持續進行中",
+                                es: "A pesar de la lluvia, los jugadores siguieron jugando el partido.",
+                                en: "Despite the rain, the players kept playing the match.",
+                                zh: "儘管下著雨，球員們仍然繼續比賽。"
+                            },
+                            {
+                                term: "Ir + 動名詞 (逐漸 / 慢慢地...)",
+                                meaning: "表達漸進式的變化過程",
+                                es: "Poco a poco voy entendiendo mejor la gramática española.",
+                                en: "Little by little I am understanding Spanish grammar better.",
+                                zh: "我正一點一點地越來越懂西班牙文文法了。"
+                            },
+                            {
+                                term: "Tener + 過去分詞 (已經完成某事並保持結果)",
+                                meaning: "過去分詞需與受詞保持陰陽單複數一致！",
+                                es: "Ya tengo compradas las entradas para el concierto de mañana.",
+                                en: "I already have the tickets bought for tomorrow's concert.",
+                                zh: "我已經把明天演唱會的門票買好了（entradas 陰性複數 → compradas）。"
+                            }
+                        ],
+                        examples: [
+                            {
+                                es: "Acabo de llegar a casa y llevo todo el día sin comer nada.",
+                                en: "I just got home and I haven't eaten anything all day.",
+                                zh: "我剛剛才回到家，而且我一整天都沒吃任何東西了。",
+                                note: "acabar de + inf. (剛完成) 與 llevar + 時間 + sin + inf. (持續多久沒做) 完美結合。"
+                            }
+                        ],
+                        quiz: {
+                            question: "【DELE B1 真題模擬】如何正確表達「我已經兩週沒看到他了 (llevar / dos semanas / ver)」？",
+                            options: [
+                                "Llevo dos semanas no viéndolo.",
+                                "Llevo dos semanas sin verlo.",
+                                "Llevo dos semanas de no verlo."
+                            ],
+                            answer: 1,
+                            explanation: "表達「已經持續多久沒做某事」，固定結構是 llevar + 時間 + sin + 原形動詞。"
+                        }
+                    },
+                    {
+                        id: "verbos-con-preposicion",
+                        level: "B2",
+                        title: "檢定必背「動詞 + 固定介系詞」搭配表（逐一舉例）",
+                        enTitle: "Mandatory Verb + Preposition Collocations",
+                        summary: "西班牙文許多動詞必須搭配特定的介系詞（a, de, en, con, por）才能接受詞，這是 DELE B1/B2 克漏字單選題的必考題型。",
+                        rules: [
+                            {
+                                subtitle: "1. 介系詞支配鐵律",
+                                desc: "在西班牙文中，即使後面接著「que 引導的子句」，動詞原本要求的介系詞（如 de, en, a）也絕對不能省略（例如 darse cuenta de que, insistir en que）。",
+                                formula: "Insisto en que vengas. (我堅持要你來 - 保留介系詞 en)"
+                            }
+                        ],
+                        vocabItems: [
+                            {
+                                term: "Soñar con (夢見 / 夢想著)",
+                                meaning: "固定搭配 con（中文常誤用 de，請特別注意！）",
+                                es: "Siempre he soñado con viajar por toda Sudamérica.",
+                                en: "I have always dreamed of traveling all over South America.",
+                                zh: "我一直夢想著去整個南美洲旅行。"
+                            },
+                            {
+                                term: "Depender de (取決於 / 依賴)",
+                                meaning: "固定搭配 de（DELE B1/B2 口說超高頻句首）",
+                                es: "Todo depende de si tenemos suficiente presupuesto este mes.",
+                                en: "Everything depends on whether we have enough budget this month.",
+                                zh: "這一切都取決於我們這個月是否有足夠的預算。"
+                            },
+                            {
+                                term: "Atreverse a (敢於做某事)",
+                                meaning: "固定搭配 a + 原形動詞",
+                                es: "Nadie se atrevió a decirle la verdad al jefe.",
+                                en: "Nobody dared to tell the boss the truth.",
+                                zh: "沒有人敢跟老闆說出真相。"
+                            },
+                            {
+                                term: "Negarse a (拒絕做某事)",
+                                meaning: "固定搭配 a + 原形動詞",
+                                es: "El testigo se negó a responder a las preguntas del abogado.",
+                                en: "The witness refused to answer the lawyer's questions.",
+                                zh: "證人拒絕回答律師的問題。"
+                            },
+                            {
+                                term: "Consistir en (在於 / 由...組成)",
+                                meaning: "固定搭配 en（寫作解釋定義必用）",
+                                es: "El examen oral consiste en describir una fotografía y mantener un debate.",
+                                en: "The oral exam consists of describing a photograph and holding a debate.",
+                                zh: "口說考試的內容在於描述一張照片並進行一場辯論。"
+                            },
+                            {
+                                term: "Insistir en (堅持要...)",
+                                meaning: "固定搭配 en（接子句時常用虛擬式）",
+                                es: "Mis padres insisten en que estudie una carrera universitaria.",
+                                en: "My parents insist that I study a university degree.",
+                                zh: "我父母堅持要我讀大學學位。"
+                            },
+                            {
+                                term: "Contar con (指望 / 依靠 / 擁有)",
+                                meaning: "固定搭配 con",
+                                es: "Puedes contar conmigo para lo que necesites.",
+                                en: "You can count on me for whatever you need.",
+                                zh: "無論你需要什麼，你都可以指望我。"
+                            },
+                            {
+                                term: "Preocuparse por (為...擔心)",
+                                meaning: "固定搭配 por",
+                                es: "No te preocupes por el dinero, yo invito esta noche.",
+                                en: "Don't worry about the money, it's my treat tonight.",
+                                zh: "別擔心錢的問題，今晚我請客。"
+                            },
+                            {
+                                term: "Arrepentirse de (後悔做了某事)",
+                                meaning: "固定搭配 de",
+                                es: "Me arrepiento de no haber estudiado más cuando era joven.",
+                                en: "I regret not having studied more when I was young.",
+                                zh: "我後悔年輕時沒有多讀一點書。"
+                            },
+                            {
+                                term: "Acostumbrarse a (習慣於...)",
+                                meaning: "固定搭配 a（接名詞或原形動詞）",
+                                es: "Ya me he acostumbrado a cenar tarde en España.",
+                                en: "I have already gotten used to having dinner late in Spain.",
+                                zh: "我已經習慣在西班牙很晚吃晚餐了。"
+                            }
+                        ],
+                        examples: [
+                            {
+                                es: "El éxito del proyecto depende de que todos nos esforcemos por cumplir los plazos.",
+                                en: "The success of the project depends on all of us striving to meet the deadlines.",
+                                zh: "專案的成功取決於我們所有人都努力按時完成進度。",
+                                note: "depender de (取決於) 與 esforzarse por (努力去做) 皆為 DELE B2 高頻固定搭配。"
+                            }
+                        ],
+                        quiz: {
+                            question: "【DELE B2 真題模擬】填入正確介系詞：「我昨晚夢見了你 (soñar)」。",
+                            options: ["Anoche soñé de ti.", "Anoche soñé con ti / contigo.", "Anoche soñé en ti."],
+                            answer: 1,
+                            explanation: "「夢見某人/夢想某事」的固定搭配是 soñar con（con + ti 縮合為 contigo）。"
+                        }
+                    },
+                    {
+                        id: "high-frequency-idioms-hub",
+                        level: "B1",
+                        title: "DELE 高頻慣用片語與道地表達庫 (Modismos y Locuciones)",
+                        enTitle: "High-Frequency Spanish Idioms & Everyday Expressions",
+                        summary: "專為提升 DELE 閱讀理解、聽力反應與口說流暢度設計的超高頻片語庫，每個片語均附西・英・中對照例句與發音。",
+                        rules: [
+                            {
+                                subtitle: "1. 檢定口說與閱讀加分秘訣",
+                                desc: "在 DELE B1/B2/C1 口說測驗中，適時使用西班牙母語者日常高頻片語（如 tener en cuenta, valer la pena, por si acaso），能立刻展現自然道地的語感。",
+                                formula: "Vale la pena + 原形動詞 (值得做某事) ｜ Tener en cuenta (考慮到 / 把...放在心上)"
+                            }
+                        ],
+                        vocabItems: [
+                            {
+                                term: "Tener en cuenta (考慮到 / 把...納入考量)",
+                                meaning: "DELE 寫作與口說分析問題必用高分片語",
+                                es: "Hay que tener en cuenta todos los factores antes de tomar una decisión.",
+                                en: "One must take all factors into account before making a decision.",
+                                zh: "在做決定之前，必須把所有因素都納入考量。"
+                            },
+                            {
+                                term: "Valer / Merecer la pena (值得...)",
+                                meaning: "表達某件事值得花時間或金錢去做",
+                                es: "Subir hasta la cima fue cansado, pero las vistas valieron la pena.",
+                                en: "Climbing to the top was tiring, but the views were worth it.",
+                                zh: "爬到山頂很累，但風景非常值得。"
+                            },
+                            {
+                                term: "Por si acaso (以防萬一)",
+                                meaning: "日常生活與聽力測驗出現率極高的預防用語",
+                                es: "Lleva un paraguas en la mochila por si acaso llueve.",
+                                en: "Take an umbrella in your backpack just in case it rains.",
+                                zh: "在背包裡帶把傘吧，以防萬一下雨。"
+                            },
+                            {
+                                term: "A fin de cuentas / Al fin y al cabo (歸根究柢 / 畢竟)",
+                                meaning: "總結觀點時的高頻連接慣用語",
+                                es: "No te enfades con él; al fin y al cabo, solo quería ayudarte.",
+                                en: "Don't get mad at him; after all, he only wanted to help you.",
+                                zh: "別生他的氣了；畢竟他只是想幫你而已。"
+                            },
+                            {
+                                term: "Por lo visto (看來 / 顯然)",
+                                meaning: "根據聽說或跡象推測某事",
+                                es: "Por lo visto, van a cerrar la estación de metro por obras.",
+                                en: "Apparently, they are going to close the subway station for construction.",
+                                zh: "看樣子，他們因為施工要關閉這個地鐵站了。"
+                            },
+                            {
+                                term: "Para colmo (更糟的是 / 雪上加霜)",
+                                meaning: "在壞事之後又發生更糟的事情",
+                                es: "Perdí el autobús y, para colmo, empezó a llover a cántaros.",
+                                en: "I missed the bus and, to make matters worse, it started pouring rain.",
+                                zh: "我錯過了公車，更糟的是，天開始下起傾盆大雨。"
+                            },
+                            {
+                                term: "Estar por + 原形動詞 (打算 / 傾向於 / 尚未完成)",
+                                meaning: "主詞為人表「傾向於」；主詞為物表「還沒做完」",
+                                es: "La casa todavía está por limpiar y estoy por pedir comida a domicilio.",
+                                en: "The house is still left to be cleaned and I am inclined to order food delivery.",
+                                zh: "房子還沒打掃，而且我傾向於直接叫外送。"
+                            },
+                            {
+                                term: "Estar para + 原形動詞 (即將發生 / 準備好)",
+                                meaning: "動作在幾秒或幾分鐘內馬上就要發生",
+                                es: "Date prisa, que el tren está para salir de la estación.",
+                                en: "Hurry up, the train is about to leave the station.",
+                                zh: "快一點，火車馬上就要駛離車站了。"
+                            },
+                            {
+                                term: "De repente (突然間)",
+                                meaning: "講述過去故事時的高頻時間副詞片語",
+                                es: "Estábamos hablando tranquilos cuando, de repente, se fue la luz.",
+                                en: "We were talking calmly when, suddenly, the power went out.",
+                                zh: "我們正平靜地聊著天，突然間就停電了。"
+                            },
+                            {
+                                term: "A menudo / De vez en cuando (經常 / 偶爾)",
+                                meaning: "描述習慣頻率的核心對比片語",
+                                es: "Voy al gimnasio a menudo, pero salgo a correr solo de vez en cuando.",
+                                en: "I go to the gym often, but I go out for a run only from time to time.",
+                                zh: "我經常去健身房，但只有偶爾才出去跑步。"
+                            }
+                        ],
+                        examples: [
+                            {
+                                es: "Teniendo en cuenta el tráfico que hay hoy, vale la pena salir media hora antes por si acaso.",
+                                en: "Taking into account today's traffic, it's worth leaving half an hour early just in case.",
+                                zh: "考慮到今天的交通狀況，以防萬一提前半小時出門是值得的。",
+                                note: "一句話整合了 teniendo en cuenta (考慮到)、vale la pena (值得) 與 por si acaso (以防萬一)。"
+                            }
+                        ],
+                        quiz: {
+                            question: "【DELE B2 真題模擬】翻譯：「這份報告還沒寫完 (el informe / estar / terminar)」。",
+                            options: ["El informe está para terminar.", "El informe está por terminar.", "El informe es por terminar."],
+                            answer: 1,
+                            explanation: "當主詞是事物時，estar por + 原形動詞表示「尚待完成、還沒做」。"
+                        }
+                    }
+                ]
+            },
+            {
+                categoryId: "cat-pronouns-imperative",
+                categoryTitle: "單元五：代名詞體系、命令式與無人稱句",
+                categoryEn: "Pronouns, Imperative Mood & Impersonal Se",
+                level: "A2-B2",
+                levelBadge: "A2-B2 句法變換",
+                topics: [
+                    {
+                        id: "pronouns-all-rules",
+                        level: "A2",
+                        title: "直接受格、間接受格、重複受詞與 Le/Les→Se 音變",
+                        enTitle: "Object Pronouns, Redundancy & Le/Les → Se",
+                        summary: "完整列出全人稱直接受格、間接受格與反身代名詞對照表、代名詞位置四大鐵律，以及間接受詞強制重複規則。",
+                        tables: [
+                            {
+                                title: "西班牙文全人稱代名詞完整對照表 (Pronombres)",
+                                headers: ["人稱", "主格", "直接受格 (OD - 動作直接承受者)", "間接受格 (OI - 動作間接受益者)", "反身代名詞 (Reflexivo)", "介系詞後受格 (如 para mí)"],
+                                rows: [
+                                    ["1單 (我)", "yo", "me", "me", "me", "mí (conmigo)"],
+                                    ["2單 (你)", "tú", "te", "te", "te", "ti (contigo)"],
+                                    ["3單 (他/她/您)", "él/ella/Ud.", "lo (陽) / la (陰)", "le (遇 lo/la/los/las 變 se)", "se", "él / ella / usted / sí (consigo)"],
+                                    ["1複 (我們)", "nosotros/as", "nos", "nos", "nos", "nosotros/as"],
+                                    ["2複 (你們)", "vosotros/as", "os", "os", "os", "vosotros/as"],
+                                    ["3複 (他們/您們)", "ellos/ellas/Uds.", "los (陽) / las (陰)", "les (遇 lo/la/los/las 變 se)", "se", "ellos / ellas / ustedes / sí"]
+                                ]
+                            }
+                        ],
+                        rules: [
+                            {
+                                subtitle: "1. 代名詞位置的四大位置鐵律",
+                                desc: "(1) 放在「變位動詞」之前且分開寫：Lo compro. / No te lo doy.。(2) 放在「肯定命令式」之後並連寫成一字（需注意重音符號！）：Dámelo. / Cómpralas.。(3) 遇到「原形動詞」或「動名詞」時，有兩種擺法（二選一，意義完全相同）：放在變位動詞前（Te lo quiero dar / Se lo estoy explicando）或連寫在原形/動名詞後（Quiero dártelo / Estoy explicándoselo）。",
+                                formula: "雙代名詞永遠遵守「RID 順序」：Reflexivo (反身) → Indirecto (間接) → Directo (直接)"
+                            },
+                            {
+                                subtitle: "2. 檢定必考：間接受詞重複規則 (Redundancia) 與 Le/Les→Se",
+                                desc: "在西班牙文中，只要句子裡有間接受詞（即使是具體人名，如 a María），動詞前面幾乎「必須」加上對應的間接受詞代名詞 le 或 les！此外，當間接受詞 le / les 遇到直接受詞 lo / la / los / las 時，le / les 必須變成 se。",
+                                formula: "Le compré flores a mi madre. (le 不能省略！) ｜ Se las compré ayer. (le + las → se las)"
+                            }
+                        ],
+                        examples: [
+                            {
+                                es: "Les dije a mis amigos que no podía ir, pero no me lo creyeron.",
+                                en: "I told my friends that I couldn't go, but they didn't believe me.",
+                                zh: "我告訴我朋友們我不能去，但他們不相信我。",
+                                note: "雖然後面有 a mis amigos，動詞 dije 前面仍強制加上間接受詞 Les。"
+                            },
+                            {
+                                es: "Si necesitas el libro, puedo prestártelo hoy mismo.",
+                                en: "If you need the book, I can lend it to you today.",
+                                zh: "如果你需要這本書，我今天就可以借給你。",
+                                note: "原形動詞 prestar 後連寫 te (間接) + lo (直接)，倒數第三音節重音需加重音符號 (prestártelo)。"
+                            }
+                        ],
+                        quiz: {
+                            question: "【DELE A2/B1 真題模擬】選出文法最道地的句子：「我把鑰匙 (las llaves) 還給了管理員 (al portero)」。",
+                            options: [
+                                "Devolví las llaves al portero.",
+                                "Le devolví las llaves al portero.",
+                                "Se devolví las llaves al portero."
+                            ],
+                            answer: 1,
+                            explanation: "間接受詞為 al portero，動詞前需加上間接受詞代名詞 Le 進行語法呼應。"
+                        }
+                    },
+                    {
+                        id: "relative-pronouns-deep",
+                        level: "B1",
+                        title: "關係代名詞全體系 (Que / Quien / El que / Cuyo / Lo que)",
+                        enTitle: "Complete Relative Pronouns System",
+                        summary: "DELE B1/B2 句型合併與克漏字重點：完整區分限定性與非限定性關係子句、介系詞後方該用哪一個關係代名詞，以及每個關係詞的一對一例句。",
+                        rules: [
+                            {
+                                subtitle: "1. 無介系詞時：Que 與 Quien 的分工",
+                                desc: "(1) que：最萬用，可指人或物，可用於限定性（無逗號）或非限定性（有逗號）子句。(2) quien / quienes：只能指「人」，且在無介系詞時「只能用於有逗號的非限定性子句」（如 Mi profesor, quien es de Madrid, habla muy claro.）。",
+                                formula: "錯誤：El chico quien vive aquí... ❌ ｜ 正確：El chico que vive aquí... ✅"
+                            },
+                            {
+                                subtitle: "2. 介系詞後方的關係代名詞規則",
+                                desc: "在單音節介系詞 (a, con, de, en) 後方：指「物」用 el que / la que / los que / las que（或 el cual 系列）；指「人」可用 quien/quienes 或 el que 系列。在多音節介系詞或複合介系詞 (sobre, hacia, sin, delante de, cerca de) 後方，習慣使用 el cual / la cual / los cuales / las cuales 或 el que 系列。",
+                                formula: "La casa en la que vivo (我住的房子) ｜ La persona en quien confío (我信任的人)"
+                            },
+                            {
+                                subtitle: "3. 中性關係代名詞 Lo que / Lo cual 與所有格 Cuyo",
+                                desc: "lo que / lo cual 指代「前面整件事」或抽象概念（lo que 可放句首，lo cual 只能放在逗號後）。cuyo / cuya / cuyos / cuyas 相當於英文 whose，其陰陽單複數取決於「後方緊接的名詞」。",
+                                formula: "Lo que dices es verdad. (句首用 Lo que) ｜ Llegó tarde, lo cual me molestó. (逗號後用 lo cual)"
+                            }
+                        ],
+                        vocabItems: [
+                            {
+                                term: "Que (無介系詞，指人或物)",
+                                meaning: "最基本關係代名詞（限定或非限定子句皆可）",
+                                es: "El libro que me recomendaste es fascinante.",
+                                en: "The book that you recommended to me is fascinating.",
+                                zh: "你推薦給我的那本書非常迷人。"
+                            },
+                            {
+                                term: "Quien / Quienes (指人，用於逗號後或介系詞後)",
+                                meaning: "專指人的關係代名詞",
+                                es: "Mis compañeros, quienes trabajan muy duro, lograron terminar el proyecto.",
+                                en: "My colleagues, who work very hard, managed to finish the project.",
+                                zh: "我的同事們（他們工作非常努力）成功完成了這個專案。"
+                            },
+                            {
+                                term: "El que / La que / Los que / Las que (介系詞 + 物/人)",
+                                meaning: "與先行詞保持陰陽單複數一致",
+                                es: "La empresa en la que trabajo tiene oficinas en toda Europa.",
+                                en: "The company in which I work has offices all over Europe.",
+                                zh: "我任職的那家公司在全歐洲都有辦公室。"
+                            },
+                            {
+                                term: "Cuyo / Cuya / Cuyos / Cuyas (其...的 / whose)",
+                                meaning: "所有格關係形容詞（詞尾隨「後方名詞」變化！）",
+                                es: "Es un país cuya gastronomía es famosa en todo el mundo.",
+                                en: "It is a country whose gastronomy is famous all over the world.",
+                                zh: "這是一個其美食享譽全球的國家（gastronomía 陰性單數 → cuya）。"
+                            },
+                            {
+                                term: "Lo que / Lo cual (這件事 / 所...的事)",
+                                meaning: "中性關係代名詞，指代抽象概念或整句話",
+                                es: "No entiendo lo que quieres decirme con ese mensaje.",
+                                en: "I don't understand what you want to tell me with that message.",
+                                zh: "我不明白你傳這則訊息想對我說什麼。"
+                            }
+                        ],
+                        examples: [
+                            {
+                                es: "Ayer conocí a una escritora cuyas novelas han sido traducidas a veinte idiomas.",
+                                en: "Yesterday I met a writer whose novels have been translated into twenty languages.",
+                                zh: "昨天我認識了一位女作家，她的小說已被翻譯成二十種語言。",
+                                note: "cuyas 與後方的陰性複數名詞 novelas 保持陰陽單複數一致。"
+                            },
+                            {
+                                es: "Llegó tarde sin avisar, lo cual molestó mucho al director de la empresa.",
+                                en: "He arrived late without notice, which greatly annoyed the company director.",
+                                zh: "他沒通知就遲到了，這件事讓公司主管非常生氣。",
+                                note: "逗號後方用 lo cual（或 lo que）指代前面「他沒通知就遲到」這整件事。"
+                            }
+                        ],
+                        quiz: {
+                            question: "【DELE B2 真題模擬】填入正確關係代名詞：「這就是我們昨天談論的那部電影 (la película / hablar de)」。",
+                            options: [
+                                "Esta es la película de que hablamos ayer.",
+                                "Esta es la película de la que hablamos ayer.",
+                                "Esta es la película de quien hablamos ayer."
+                            ],
+                            answer: 1,
+                            explanation: "介系詞 de 後方指代陰性單數事物 la película，必須加上定冠詞構成 de la que。"
+                        }
+                    },
+                    {
+                        id: "imperative-complete",
+                        level: "A2",
+                        title: "命令式全人稱變位 (Tú / Vosotros / Usted / Ustedes / Nosotros)",
+                        enTitle: "Complete Imperative Mood (All Persons)",
+                        summary: "DELE A2/B1 實用重點：完整列出五大人稱肯定與否定命令式變位對照表、tú 的八大不規則命令，以及反身代名詞連寫時的省音與重音規則。",
+                        tables: [
+                            {
+                                title: "命令式五大人稱肯定 vs. 否定變位完整對照表",
+                                headers: ["人稱", "規則動詞 HABLAR (肯定 / 否定)", "規則動詞 COMER (肯定 / 否定)", "規則動詞 VIVIR (肯定 / 否定)", "代名詞位置鐵律"],
+                                rows: [
+                                    ["tú (你)", "habla / no hables", "come / no comas", "vive / no vivas", "肯定連寫在後：¡Dímelo!"],
+                                    ["vosotros/as (你們)", "hablad / no habléis", "comed / no comáis", "vivid / no viváis", "否定分寫在前：¡No me lo digas!"],
+                                    ["usted (您)", "hable / no hable", "coma / no coma", "viva / no viva", "借用現在虛擬式第三人稱單數"],
+                                    ["ustedes (您們)", "hablen / no hablen", "coman / no coman", "vivan / no vivan", "借用現在虛擬式第三人稱複數"],
+                                    ["nosotros/as (我們)", "hablemos / no hablemos", "comamos / no comamos", "vivamos / no vivamos", "借用現在虛擬式第一人稱複數"]
+                                ]
+                            }
+                        ],
+                        rules: [
+                            {
+                                subtitle: "1. Tú 肯定命令式的八大不規則詞 (DELE 必背口訣)",
+                                desc: "decir → di、hacer → haz、ir → ve、poner → pon、salir → sal、ser → sé、tener → ten、venir → ven。（記憶口訣：Ven Di Sal Haz Ten Ve Pon Sé 溫蒂殺害十位龐塞）。注意：它們的「否定命令式」全部回歸現在虛擬式（no digas, no hagas, no vayas, no pongas, no salgas, no seas, no tengas, no vengas）！",
+                                formula: "肯定：¡Haz la tarea y ven aquí! ｜ 否定：¡No hagas ruido y no vengas tarde!"
+                            },
+                            {
+                                subtitle: "2. 反身動詞肯定命令式的兩大特殊省音規則",
+                                desc: "(1) Vosotros 肯定命令式加上 os 時，必須去掉字尾的 -d：sentarse → sentad + os → ¡Sentaos!（你們坐下！）；callarse → ¡Callaos!（你們安靜！）。唯一例外是 irse → ¡Idos!（你們走開！保留 d）。(2) Nosotros 肯定命令式加上 nos 時，必須去掉字尾的 -s：irse → vamos + nos → ¡Vámonos!（我們走吧！）；sentarse → sentemos + nos → ¡Sentémonos!（我們坐下吧！）。",
+                                formula: "¡Sentaos por favor! (去掉 d) ｜ ¡Vámonos ya! (去掉 s 並加重音符號)"
+                            }
+                        ],
+                        examples: [
+                            {
+                                es: "Chicos, ¡sentaos aquí, abrid los libros y no habléis durante el examen!",
+                                en: "Guys, sit down here, open your books, and don't talk during the exam!",
+                                zh: "同學們，坐在這裡，打開書本，考試期間不要說話！",
+                                note: "sentaos (sentarse 的 vosotros 肯定命令，去掉 d 加 os)；abrid (abrir 改 d)；no habléis (否定命令用虛擬式)。"
+                            },
+                            {
+                                es: "Por favor, dígame su nombre y no se olvide de firmar el formulario.",
+                                en: "Please tell me your name and don't forget to sign the form.",
+                                zh: "請告訴我您的名字，並別忘了在表格上簽名。",
+                                note: "對 usted 的肯定命令 dígame (連寫 me) 與否定命令 no se olvide (虛擬式，se 放前面)。"
+                            }
+                        ],
+                        quiz: {
+                            question: "【DELE B1 真題模擬】對一群朋友 (vosotros) 說「你們安靜下來 (callarse)」，正確拼寫是？",
+                            options: ["¡Calladse!", "¡Callaos!", "¡Callaros!"],
+                            answer: 1,
+                            explanation: "vosotros 反身肯定命令式：callar 去掉 r 改 d (callad)，加上 os 時必須去掉 d，成為 ¡Callaos!。"
+                        }
+                    },
+                    {
+                        id: "se-impersonal-pasiva-accidental",
+                        level: "B1",
+                        title: "Se 的四大檢定功能：自復被動、無人稱與「意外事件 Se」",
+                        enTitle: "4 Functions of 'Se': Passive, Impersonal & Accidental Se",
+                        summary: "DELE B1/B2 經典句型轉換考點：完整區分 Se 在西班牙文中的四大語法功能，並掌握表達「不小心發生某事」的意外事件 Se 結構。",
+                        rules: [
+                            {
+                                subtitle: "1. 自復被動句 (Pasiva Refleja) vs. 無人稱句 (Impersonal)",
+                                desc: "(1) 自復被動句：Se + 動詞第三人稱單數/複數 + 主詞（名詞）。動詞的單複數必須隨後方名詞變化！如：Se vende casa (單數) vs Se venden casas (複數)。(2) 無人稱句：Se + 動詞永遠第三人稱單數（用於不及物動詞、或動詞後接「a + 人」或副詞）。如：En España se cena tarde; Se ayuda a los necesitados。",
+                                formula: "Se buscan empleados. (自復被動-複數) ｜ Se vive bien aquí. (無人稱-永遠單數)"
+                            },
+                            {
+                                subtitle: "2. 意外事件 Se (Se Accidental / Involuntario)",
+                                desc: "當東西打破、忘記帶、錢包掉了、時間來不及，西班牙人為了強調「不是故意的」，會用：Se + me/te/le/nos/os/les + 動詞第三人稱單/複數 + 物品（主詞）！常用動詞：caerse (掉落)、romperse (打破)、olvidarse (忘記)、perderse (遺失)、acabarse (用光)、quemarse (燒焦)。",
+                                formula: "Se me olvidaron las llaves. (鑰匙複數，動詞用 olvidaron) ｜ Se nos acabó el café. (咖啡單數，動詞用 acabó)"
+                            }
+                        ],
+                        vocabItems: [
+                            {
+                                term: "Se + me/te/le... + caer(se) (不小心把...摔落)",
+                                meaning: "物品為單數用 cayó，物品為複數用 cayeron",
+                                es: "Perdón, se me cayó tu teléfono al suelo sin querer.",
+                                en: "Sorry, I accidentally dropped your phone on the floor.",
+                                zh: "抱歉，我不小心把你的手機摔在地上了。"
+                            },
+                            {
+                                term: "Se + me/te/le... + olvidar(se) (不小心忘記帶...)",
+                                meaning: "物品為單數用 olvidó，物品為複數用 olvidaron",
+                                es: "A Juan se le olvidaron los documentos importantes en casa.",
+                                en: "Juan accidentally forgot the important documents at home.",
+                                zh: "胡安把重要文件忘在家裡了。"
+                            },
+                            {
+                                term: "Se + me/te/le... + acabar(se) (我們的...用完了/沒了)",
+                                meaning: "表達某物意外耗盡",
+                                es: "Tenemos que ir al supermercado porque se nos acabó la leche.",
+                                en: "We have to go to the supermarket because we ran out of milk.",
+                                zh: "我們得去超市了，因為我們的牛奶喝完了。"
+                            },
+                            {
+                                term: "Se + me/te/le... + quemar(se) (不小心把...烤焦/燒糊了)",
+                                meaning: "烹飪失誤常用表達",
+                                es: "Estaba mirando el móvil y se me quemó la comida.",
+                                en: "I was looking at my phone and my food burned.",
+                                zh: "我剛剛在看手機，結果食物燒焦了。"
+                            }
+                        ],
+                        examples: [
+                            {
+                                es: "Lo siento mucho, se me cayó el vaso y se rompieron todos los platos.",
+                                en: "I am very sorry, I accidentally dropped the glass and all the plates broke.",
+                                zh: "非常抱歉，我不小心把杯子摔落了，而且所有的盤子都破了。",
+                                note: "el vaso 單數用 se me cayó；todos los platos 複數用 se rompieron。"
+                            },
+                            {
+                                es: "En este periódico se publican noticias muy interesantes y se aprende mucho.",
+                                en: "In this newspaper very interesting news is published and one learns a lot.",
+                                zh: "這份報紙上刊登了非常有趣的新聞，而且人們能學到很多東西。",
+                                note: "se publican noticias (自復被動，隨複數名詞 noticias 變化)；se aprende (無人稱句，永遠單數)。"
+                            }
+                        ],
+                        quiz: {
+                            question: "【DELE B1 真題模擬】表達「我把這兩本書忘在火車上了 (olvidarse / estos dos libros)」，最道地的說法是？",
+                            options: [
+                                "Me olvidé estos dos libros en el tren.",
+                                "Se me olvidaron estos dos libros en el tren.",
+                                "Se me olvidó estos dos libros en el tren."
+                            ],
+                            answer: 1,
+                            explanation: "意外忘記結構：Se + me + 動詞；因為主詞 estos dos libros 是複數，動詞必須用 olvidaron。"
+                        }
+                    }
+                ]
+            },
+            {
+                categoryId: "cat-subjunctive-mastery",
+                categoryTitle: "單元六：虛擬式四大時態與全觸發條件 (Subjuntivo)",
+                categoryEn: "Subjunctive Mood: All 4 Tenses & Trigger Clauses",
+                level: "B1-C1",
+                levelBadge: "B1-C1 檢定決勝點",
+                topics: [
+                    {
+                        id: "subjunctive-triggers-weirdo",
+                        level: "B1",
+                        title: "虛擬式觸發機制總覽：WEIRDO 六大分類與肯定/否定差異",
+                        enTitle: "Subjunctive Triggers: WEIRDO Categories & Polarity",
+                        summary: "DELE B1/B2 必考核心：完整拆解現在虛擬式變位規則、WEIRDO 六大觸發分類，以及肯定用直陳式、否定用虛擬式的逆轉鐵律。",
+                        tables: [
+                            {
+                                title: "現在虛擬式 (Presente de Subjuntivo) 變位規則與六大不規則",
+                                headers: ["人稱", "-AR 動詞字尾改 -E (hablar)", "-ER / -IR 動詞字尾改 -A (comer / vivir)", "六大完全不規則 (DISHES: Dar, Ir, Ser, Haber, Estar, Saber)"],
+                                rows: [
+                                    ["yo", "hable (-e)", "coma / viva (-a)", "dé / vaya / sea / haya / esté / sepa"],
+                                    ["tú", "hables (-es)", "comas / vivas (-as)", "des / vayas / seas / hayas / estés / sepas"],
+                                    ["él / ella / usted", "hable (-e)", "coma / viva (-a)", "dé / vaya / sea / haya / esté / sepa"],
+                                    ["nosotros/as", "hablemos (-emos)", "comamos / vivamos (-amos)", "demos / vayamos / seamos / hayamos / estemos / sepamos"],
+                                    ["vosotros/as", "habléis (-éis)", "comáis / viváis (-áis)", "deis / vayáis / seáis / hayáis / estéis / sepáis"],
+                                    ["ellos / ellas / ustedes", "hablen (-en)", "coman / vivan (-an)", "den / vayan / sean / hayan / estén / sepan"]
+                                ]
+                            }
+                        ],
+                        rules: [
+                            {
+                                subtitle: "1. WEIRDO 虛擬式六大觸發動詞分類（雙主詞用 Que + 虛擬式）",
+                                desc: "W (Wishes 願望意志)：querer, desear, esperar, preferir, necesitar。E (Emotions 情緒感受)：alegrarse de, tener miedo de, sentir, molestar, sorprender。I (Impersonal expressions 無人稱評價)：es importante/necesario/posible/mejor/una lástima que（注意：es verdad/cierto/evidente que 表客觀事實，接直陳式！）。R (Recommendations 建議要求)：recomendar, aconsejar, pedir, exigir, prohibir, permitir。D (Doubt/Denial 懷疑否定)：dudar que, negar que, no creer que, no pensar que。O (Ojalá 希望)：Ojalá (que) + 虛擬式。",
+                                formula: "Es importante que vengas. (主觀評價→虛擬式) ｜ Es evidente que tienes razón. (客觀事實→直陳式)"
+                            },
+                            {
+                                subtitle: "2. 肯定句（直陳式）vs. 否定句（虛擬式）的逆轉規則",
+                                desc: "表示思考、相信、感官認知的動詞（creer, pensar, opinar, parecer, estar seguro de）：肯定形式（Creo que...）接「直陳式」；否定形式（No creo que...）接「虛擬式」。注意：否定祈使句（如 No creas que... 別以為...）依然用虛擬式，但否定疑問句（¿No crees que...? 你不覺得...嗎？）實質上是肯定語氣，故接直陳式！",
+                                formula: "Creo que tiene razón. (直陳式) ｜ No creo que tenga razón. (虛擬式) ｜ ¿No crees que tiene razón? (直陳式)"
+                            }
+                        ],
+                        examples: [
+                            {
+                                es: "Creo que hoy va a llover, pero mi madre no cree que llueva hasta mañana.",
+                                en: "I think it is going to rain today, but my mother doesn't think it will rain until tomorrow.",
+                                zh: "我認為今天會下雨，但我媽媽不認為明天之前會下雨。",
+                                note: "Creo que (肯定) 接直陳式 va a llover；no cree que (否定) 接虛擬式 llueva。"
+                            },
+                            {
+                                es: "Es una lástima que no puedas venir a la fiesta, pero me alegro de que tengas tanto trabajo.",
+                                en: "It's a pity that you can't come to the party, but I'm glad that you have so much work.",
+                                zh: "真遺憾你不能來參加派對，但我很高興你有這麼多工作。",
+                                note: "Es una lástima que (價值評價) 與 alegrarse de que (情緒反應) 皆強制觸發虛擬式。"
+                            }
+                        ],
+                        quiz: {
+                            question: "【DELE B1 真題模擬】填入正確動詞形式：「我不認為這間餐廳很貴 (no creer / ser)」。",
+                            options: ["No creo que este restaurante es caro.", "No creo que este restaurante sea caro.", "No creo que este restaurante será caro."],
+                            answer: 1,
+                            explanation: "no creer que 表達否定懷疑，必須觸發現在虛擬式 sea。"
+                        }
+                    },
+                    {
+                        id: "subjunctive-adverbial-clauses",
+                        level: "B2",
+                        title: "副詞子句中的虛擬式：時間、目的、條件與未知先行詞",
+                        enTitle: "Subjunctive in Adverbial & Adjective Clauses",
+                        summary: "DELE B2 語法重頭戲！逐一掌握「永遠接虛擬式」的連接詞（每詞皆附專屬例句），以及時間與未知先行詞的切換規則。",
+                        rules: [
+                            {
+                                subtitle: "1. 時間連接詞 (Cuando / En cuanto / Hasta que) 與未知先行詞",
+                                desc: "時間連接詞：描述「習慣」或「過去事實」用直陳式；描述「未來尚未發生的事」用虛擬式。形容詞子句：尋找「已知確定的人事物」用直陳式；尋找「未知、不確定是否存在的人事物」用虛擬式。",
+                                formula: "Busco a un secretario que habla chino. (確有此人) vs Busco un secretario que hable chino. (還不知道是誰)"
+                            }
+                        ],
+                        vocabItems: [
+                            {
+                                term: "Para que / A fin de que + 虛擬式 (為了讓...)",
+                                meaning: "永遠接虛擬式（表達目的）",
+                                es: "Te doy mi número de teléfono para que me llames cuando llegues.",
+                                en: "I'm giving you my phone number so that you call me when you arrive.",
+                                zh: "我給你我的電話號碼，是為了讓你抵達時打給我。"
+                            },
+                            {
+                                term: "Antes de que + 虛擬式 (在...之前)",
+                                meaning: "永遠接虛擬式（無論主句是過去、現在或未來！）",
+                                es: "Salimos de la oficina antes de que empezara a llover.",
+                                en: "We left the office before it started to rain.",
+                                zh: "我們在開始下雨之前離開了辦公室。"
+                            },
+                            {
+                                term: "Sin que + 虛擬式 (在沒有...的情況下)",
+                                meaning: "永遠接虛擬式",
+                                es: "Entró en la habitación sin que nadie se diera cuenta.",
+                                en: "He entered the room without anyone noticing.",
+                                zh: "他走進房間，沒有任何人察覺。"
+                            },
+                            {
+                                term: "Con tal de que / Siempre que + 虛擬式 (只要...)",
+                                meaning: "永遠接虛擬式（表達唯一條件）",
+                                es: "Te presto mi coche con tal de que conduzcas con mucho cuidado.",
+                                en: "I'll lend you my car as long as you drive very carefully.",
+                                zh: "只要你非常小心開車，我就把車借給你。"
+                            },
+                            {
+                                term: "A menos que / Salvo que + 虛擬式 (除非...)",
+                                meaning: "永遠接虛擬式（表達排除條件）",
+                                es: "Iremos a la playa mañana a menos que haga mal tiempo.",
+                                en: "We will go to the beach tomorrow unless the weather is bad.",
+                                zh: "除非明天天氣不好，否則我們就去海邊。"
+                            },
+                            {
+                                term: "En caso de que + 虛擬式 (萬一 / 如果...)",
+                                meaning: "永遠接虛擬式（表達預防假設）",
+                                es: "En caso de que necesites ayuda, no dudes en avisarme.",
+                                en: "In case you need help, do not hesitate to let me know.",
+                                zh: "萬一你需要幫忙，請別猶豫立刻通知我。"
+                            }
+                        ],
+                        examples: [
+                            {
+                                es: "Necesitamos contratar a alguien que sepa diseñar páginas web y tenga disponibilidad inmediata.",
+                                en: "We need to hire someone who knows how to design web pages and has immediate availability.",
+                                zh: "我們需要僱用一位會設計網頁且能立即上班的人。",
+                                note: "alguien 是不確定的未知對象，後方形容詞子句必須使用虛擬式 sepa 與 tenga。"
+                            }
+                        ],
+                        quiz: {
+                            question: "【DELE B2 真題模擬】填入正確動詞：「只要你努力學習 (siempre que / estudiar)，你就能通過 DELE 考試」。",
+                            options: ["Siempre que estudias mucho, aprobarás.", "Siempre que estudies mucho, aprobarás.", "Siempre que estudiarás mucho, aprobarás."],
+                            answer: 1,
+                            explanation: "siempre que 在此表達條件「只要...」，永遠接虛擬式 estudies。"
+                        }
+                    },
+                    {
+                        id: "four-subjunctive-tenses",
+                        level: "B2",
+                        title: "虛擬式四大時態變位與時序配合 (Correlación de Tiempos)",
+                        enTitle: "Conjugation & Sequence of Tenses Across All 4 Subjunctive Tenses",
+                        summary: "DELE B2/C1 高階語法：完整列出過去未完成虛擬式 (-ra / -se) 變位口訣，以及四大虛擬式時態與主句時態的精準對應公式。",
+                        tables: [
+                            {
+                                title: "虛擬式四大時態構成總覽表",
+                                headers: ["虛擬式時態", "構成公式", "變位範例 (hablar / tener)", "使用時機（主句時態 → 從句時間）"],
+                                rows: [
+                                    ["1. 現在虛擬式", "直陳式 yo 字根 + 相反母音字尾", "hable / tenga", "主句為現在/將來/命令 → 從句表「現在或未來」"],
+                                    ["2. 現在完成虛擬式", "haya, hayas, haya, hayamos, hayáis, hayan + 過去分詞", "haya hablado / haya tenido", "主句為現在/將來 → 從句表「已經完成的過去」"],
+                                    ["3. 過去未完成虛擬式", "簡單過去時 ellos 字根去掉 -ron + -ra / -se 字尾", "hablara (hablase) / tuviera (tuviese)", "主句為過去時或條件式 → 從句表「當時或之後」"],
+                                    ["4. 過去完成虛擬式", "hubiera/hubiese + 過去分詞", "hubiera hablado / hubiera tenido", "對過去事實的假設、遺憾或過去之前的動作"]
+                                ]
+                            }
+                        ],
+                        rules: [
+                            {
+                                subtitle: "1. 過去未完成虛擬式 (-ra / -se) 變位黃金口訣",
+                                desc: "先寫出該動詞的「簡單過去時第三人稱複數 (ellos)」，去掉字尾 -ron，再依序加上：-ra, -ras, -ra, -ramos (重音在倒數第三音節，如 habláramos, tuviéramos), -rais, -ran（或 -se, -ses, -se, -semos, -seis, -sen）。所有簡單過去時的不規則字根（tuvieron → tuviera, dijeron → dijera, fueron → fuera）全部完美繼承！",
+                                formula: "tener → tuvieron (去 ron) → tuviera, tuvieras, tuviera, tuviéramos, tuvierais, tuvieran"
+                            },
+                            {
+                                subtitle: "2. 虛擬式四大時態時序配合對照",
+                                desc: "(1) Me alegro (現在) de que vengas hoy / mañana (現在或未來)。(2) Me alegro (現在) de que hayas venido ayer (昨天已發生)。(3) Me alegré / Me alegraría (過去/條件) de que vinieras (當時或之後)。(4) Me alegré (過去) de que hubieras venido antes (更早之前已發生)。",
+                                formula: "Ojalá + 現在虛擬式 (希望未來實現) ｜ Ojalá + 過去完成虛擬式 (真希望當時有做...)"
+                            }
+                        ],
+                        examples: [
+                            {
+                                es: "Me alegro de que hayas aprobado el examen, aunque ayer dudaba de que lo consiguieras.",
+                                en: "I am glad that you passed the exam, although yesterday I doubted that you would achieve it.",
+                                zh: "我很高興你已經通過了考試，雖然昨天我還懷疑你能否辦到。",
+                                note: "Me alegro (現在) + hayas aprobado (已經通過的過去完成虛擬式)；dudaba (過去) + consiguieras (過去未完成虛擬式)。"
+                            },
+                            {
+                                es: "¡Ojalá hubiera tenido más tiempo para repasar antes de entrar al examen!",
+                                en: "I wish I had had more time to review before entering the exam!",
+                                zh: "真希望我在進考場前有更多時間可以複習！（遺憾當時沒有）",
+                                note: "Ojalá + hubiera tenido 表達對過去無法改變事實的強烈懊悔。"
+                            }
+                        ],
+                        quiz: {
+                            question: "【DELE B2/C1 真題模擬】完成句子：「我希望你昨天在派對上玩得很開心 (esperar / divertirse ayer)」。",
+                            options: [
+                                "Espero que te diviertas ayer en la fiesta.",
+                                "Espero que te hayas divertido ayer en la fiesta.",
+                                "Espero que te divertiste ayer en la fiesta."
+                            ],
+                            answer: 1,
+                            explanation: "主句 Espero 為現在時，從句發生在昨天 (ayer) 已完成，必須使用現在完成虛擬式 hayas divertido。"
+                        }
+                    }
+                ]
+            },
+            {
+                categoryId: "cat-connectors-reported-speech",
+                categoryTitle: "單元七：高階連接詞、間接引語與檢定寫作句型",
+                categoryEn: "Advanced Connectors, Reported Speech & Writing Structures",
+                level: "B2-C1",
+                levelBadge: "B2-C1 寫作與口說高分",
+                topics: [
+                    {
+                        id: "advanced-connectors-c1",
+                        level: "B2",
+                        title: "DELE B2/C1 寫作高分連接詞大全（逐詞搭配專屬例句）",
+                        enTitle: "High-Scoring Discourse Connectors for DELE Writing",
+                        summary: "在 DELE B2/C1 作文（Expresión e Interacción Escritas）中，考官極為看重連接詞的豐富度以及「連接詞後面接直陳式還是虛擬式」。",
+                        rules: [
+                            {
+                                subtitle: "1. Aunque 的直陳式 vs 虛擬式核心差異",
+                                desc: "aunque + 直陳式 = 雖然...（說話者承認的客觀事實）；aunque + 虛擬式 = 即使...（假設情況，或強調「就算如此我也無所謂/不在乎」）。",
+                                formula: "Aunque llueve (事實正在下雨), salgo. ｜ Aunque llueva mañana (假設明天下雨), saldré."
+                            }
+                        ],
+                        vocabItems: [
+                            {
+                                term: "Por mucho / más + 形容詞/副詞 + que + 虛擬式",
+                                meaning: "無論多麼...（永遠接虛擬式！）",
+                                es: "Por mucho que estudie, no logra aprobar ese examen.",
+                                en: "No matter how much he studies, he fails to pass that exam.",
+                                zh: "無論他多麼努力讀書，都沒能通過那場考試。"
+                            },
+                            {
+                                term: "De ahí que + 虛擬式 (正因如此所以...)",
+                                meaning: "表達因果結論的高級連接詞，強制接虛擬式！",
+                                es: "Estaba muy enfermo, de ahí que no viniera a la reunión ayer.",
+                                en: "He was very sick, hence he didn't come to the meeting yesterday.",
+                                zh: "他病得很重，正因如此他昨天才沒來開會。"
+                            },
+                            {
+                                term: "No porque + 虛擬式, sino porque + 直陳式",
+                                meaning: "不是因為...，而是因為...（C1 寫作滿分對比句型）",
+                                es: "Lo hago no porque me obliguen, sino porque me encanta.",
+                                en: "I do it not because they force me to, but because I love it.",
+                                zh: "我這麼做不是因為他們強迫我，而是因為我熱愛它。"
+                            },
+                            {
+                                term: "No obstante / Sin embargo (然而 / 儘管如此)",
+                                meaning: "正式與口語通用的轉折連接詞",
+                                es: "El hotel era caro; no obstante, el servicio fue excelente.",
+                                en: "The hotel was expensive; nevertheless, the service was excellent.",
+                                zh: "這家飯店很貴；然而，服務非常出色。"
+                            },
+                            {
+                                term: "Dado que / Puesto que / Ya que + 直陳式 (鑑於 / 既然)",
+                                meaning: "置於句首或句中引導已知原因（比 porque 更正式）",
+                                es: "Dado que no hay más preguntas, damos por terminada la sesión.",
+                                en: "Given that there are no more questions, we conclude the session.",
+                                zh: "鑑於沒有更多問題了，我們宣布會議結束。"
+                            },
+                            {
+                                term: "En cambio / Mientras que (相反地 / 而)",
+                                meaning: "對比兩個主體的相反情況",
+                                es: "A mí me encanta el verano; en cambio, mi hermana prefiere el invierno.",
+                                en: "I love summer; on the other hand, my sister prefers winter.",
+                                zh: "我非常喜歡夏天；相反地，我妹妹更喜歡冬天。"
+                            }
+                        ],
+                        examples: [
+                            {
+                                es: "El transporte público es muy eficiente; no obstante, muchas personas siguen usando el coche, de ahí que haya tanta contaminación.",
+                                en: "Public transport is very efficient; nevertheless, many people keep using cars, hence there is so much pollution.",
+                                zh: "大眾運輸非常有效率；然而，許多人仍然繼續開車，正因如此才會有這麼多污染。",
+                                note: "no obstante (然而) 與 de ahí que + 虛擬式 (haya) 是寫作滿分神級連接詞。"
+                            }
+                        ],
+                        quiz: {
+                            question: "【DELE C1 真題模擬】填入正確動詞形式：「無論天氣多冷 (por mucho frío que / hacer)，他每天都去游泳」。",
+                            options: ["Por mucho frío que hace, va a nadar.", "Por mucho frío que haga, va a nadar.", "Por mucho frío que hará, va a nadar."],
+                            answer: 1,
+                            explanation: "por mucho/más... que 引導讓步子句，表達「無論多麼...」，必須使用虛擬式 haga。"
+                        }
+                    },
+                    {
+                        id: "estilo-indirecto",
+                        level: "B2",
+                        title: "間接引語轉述規則 (Estilo Indirecto)",
+                        enTitle: "Reported Speech (Indirect Discourse)",
+                        summary: "DELE B1/B2 口說與聽力必考題：將別人的原話轉述出來。當轉述動詞為過去式（dijo que / preguntó si）時，時態、時間副詞與指示詞必須同步後退！",
+                        rules: [
+                            {
+                                subtitle: "1. 時態後退對照表（當主句為 Dijo / Explicó / Preguntó 時）",
+                                desc: "直陳式現在時 → 過去未完成時 (Imperfecto)；現在完成時 / 簡單過去時 → 過去完成時 (Pluscuamperfecto)；簡單將來時 → 簡單條件式 (Condicional)；命令式 → 過去未完成虛擬式 (Imperfecto de Subjuntivo)。",
+                                formula: "直接：「¡Ven mañana!」 → 間接：Me dijo que fuera al día siguiente. (他叫我隔天過去)"
+                            },
+                            {
+                                subtitle: "2. 時間與空間詞彙同步轉換",
+                                desc: "hoy → aquel día (那天)；mañana → al día siguiente (隔天)；ayer → el día anterior (前一天)；aquí → allí (那裡)；este → aquel (那個)。",
+                                formula: "直接：「Hoy estoy aquí」 → 間接：Dijo que aquel día estaba allí."
+                            }
+                        ],
+                        examples: [
+                            {
+                                es: "María me dijo: «Mañana te llamaré». → María me dijo que al día siguiente me llamaría.",
+                                en: "Maria told me: 'Tomorrow I will call you.' → Maria told me that the next day she would call me.",
+                                zh: "瑪麗亞對我說：「明天我會打電話給你。」→ 瑪麗亞告訴我隔天她會打電話給我。",
+                                note: "mañana 變為 al día siguiente；簡單將來時 llamaré 後退為簡單條件式 llamaría。"
+                            },
+                            {
+                                es: "El médico le aconsejó: «No fumes más». → El médico le aconsejó que no fumara más.",
+                                en: "The doctor advised him: 'Don't smoke anymore.' → The doctor advised him not to smoke anymore.",
+                                zh: "醫生建議他：「別再抽菸了。」→ 醫生建議他不要再抽菸了。",
+                                note: "轉述「命令式」時，無論原本是肯定還是否定命令，間接引語一律轉為「過去未完成虛擬式」(fumara)。"
+                            }
+                        ],
+                        quiz: {
+                            question: "【DELE B2 真題模擬】將直接引語轉為間接引語：Juan dijo: «Ayer compré un libro aquí».",
+                            options: [
+                                "Juan dijo que ayer compró un libro aquí.",
+                                "Juan dijo que el día anterior había comprado un libro allí.",
+                                "Juan dijo que el día anterior compraba un libro allí."
+                            ],
+                            answer: 1,
+                            explanation: "ayer 變 el día anterior；簡單過去時 compré 後退為過去完成時 había comprado；aquí 變 allí。"
+                        }
+                    },
+                    {
+                        id: "clausulas-si-c1",
+                        level: "B2",
+                        title: "Si 條件句全系列與高級替換句型 (De + Infinitivo)",
+                        enTitle: "All Conditional 'Si' Types & Advanced Alternatives",
+                        summary: "除了標準的三類 Si 條件句外，DELE B2/C1 還常使用「De + 原形動詞 / 複合原形動詞」來替換 Si 條件子句，使句型更精煉高級。",
+                        rules: [
+                            {
+                                subtitle: "1. 三類標準 Si 條件句總複習",
+                                desc: "第一類（真實可能）：Si + 直陳式現在時, 現在/將來/命令式（絕不能接現在虛擬式或將來時！）。第二類（現在/未來非真實）：Si + 過去未完成虛擬式 (-ra), 簡單條件式 (-ría)。第三類（過去非真實）：Si + 過去完成虛擬式 (hubiera + 過去分詞), 條件完成時 (habría + 過去分詞) 或混合條件句。",
+                                formula: "混合條件句：Si hubiera estudiado medicina (過去), hoy sería médico (現在). (如果當時讀醫學，今天就是醫生了)"
+                            },
+                            {
+                                subtitle: "2. C1 高級替換：De + 原形動詞 = Si 條件句",
+                                desc: "De saberlo antes (= Si lo hubiera sabido antes), no habría venido. (早知道的話，我當時就不會來了)。",
+                                formula: "De haber tenido dinero, habría comprado la casa. (如果當時有錢，我就會買下那棟房子了)"
+                            }
+                        ],
+                        examples: [
+                            {
+                                es: "Si hubiera aceptado aquella oferta en Madrid, ahora viviría en España.",
+                                en: "If I had accepted that offer in Madrid, I would be living in Spain now.",
+                                zh: "如果我當時接受了馬德里的那份工作邀約，我現在就住在西班牙了。",
+                                note: "經典混合條件句：前半段是對過去的假設 (hubiera aceptado)，後半段是對現在造成的結果 (ahora viviría)。"
+                            },
+                            {
+                                es: "De haber sabido que estabas en la ciudad, habríamos quedado para cenar.",
+                                en: "Had I known that you were in the city, we would have met up for dinner.",
+                                zh: "如果我當時知道你在這座城市，我們當時就會約吃晚餐了。",
+                                note: "De haber + 過去分詞 是 DELE C1 閱讀與寫作中替代 Si + 過去完成虛擬式的高雅寫法。"
+                            }
+                        ],
+                        quiz: {
+                            question: "【DELE B2 真題模擬】選出完全正確的條件句：「如果明天天氣好，我們就去爬山」。",
+                            options: [
+                                "Si hará buen tiempo mañana, iremos a la montaña.",
+                                "Si haga buen tiempo mañana, iremos a la montaña.",
+                                "Si hace buen tiempo mañana, iremos a la montaña."
+                            ],
+                            answer: 2,
+                            explanation: "第一類真實條件句中，Si 後方絕對不能接將來時或現在虛擬式，必須使用直陳式現在時 hace。"
+                        }
+                    }
+                ]
+            },
+            {
+                categoryId: "cat-c1-c2-mastery",
+                categoryTitle: "單元八：C1–C2 精通級語法、Por/Para 終極辨析與高階修辭",
+                categoryEn: "C1-C2 Mastery: Por vs Para, Cleft Sentences, Absolute Clauses & Literary Subjunctive",
+                level: "C1-C2",
+                levelBadge: "C1-C2 精通殿堂",
+                topics: [
+                    {
+                        id: "por-vs-para-complete",
+                        level: "B1",
+                        title: "Por vs. Para 終極全場景對決（12 大高頻用法逐一拆解）",
+                        enTitle: "Por vs. Para: Complete 12-Scenario Breakdown",
+                        summary: "貫穿 A2 到 C2 的核心介系詞難關：系統整理 Por（原因、途徑、交換、時間段、被動施事者）與 Para（目的、目的地、期限、觀點、用途）的全部高頻句型。",
+                        tables: [
+                            {
+                                title: "Por 與 Para 核心邏輯與對照總表",
+                                headers: ["語法功能維度", "POR (向後看：原因、手段、交換、經過)", "PARA (向前看：目的、終點、期限、對象)"],
+                                rows: [
+                                    ["因果 vs. 目的", "原因/動機：Lo hago por ti (因為你)", "目標/目的：Estudio para aprobar (為了通過)"],
+                                    ["空間移動", "穿過/經過/在...一帶：Paseamos por el parque", "朝向目的地出發：Salimos para Madrid"],
+                                    ["時間概念", "時間段/大概時間：Por la tarde / Por dos días", "截止期限：La tarea es para el lunes"],
+                                    ["交換與對象", "價格/交換/代替：Lo compré por 20 euros", "接收者/用途：Este regalo es para ti"],
+                                    ["主觀與被動", "被動施事者：Escrito por García Márquez", "個人觀點：Para mí, es una gran idea"]
+                                ]
+                            }
+                        ],
+                        rules: [
+                            {
+                                subtitle: "1. 檢定最易混淆句型：Estar por vs. Estar para",
+                                desc: "estar por + 原形動詞：(1) 主詞是人，表示「有興致/傾向於做某事」（Estoy por quedarme en casa 我傾向待在家）；(2) 主詞是物，表示「尚未完成」（La carta está por escribir 信還沒寫）。estar para + 原形動詞：表示「動作即將發生」（El tren está para salir 火車馬上要開了）。",
+                                formula: "No estoy para bromas. (我現在沒心情開玩笑) ｜ Estoy por decirle la verdad. (我真想告訴他真相)"
+                            }
+                        ],
+                        vocabItems: [
+                            {
+                                term: "Por + 原因/動機  vs.  Para + 目的 (+ 原形動詞)",
+                                meaning: "回溯過去原因 vs. 指向未來目標",
+                                es: "Lo despidieron por llegar tarde, así que ahora madruga para no perder el tren.",
+                                en: "They fired him for arriving late, so now he wakes up early in order not to miss the train.",
+                                zh: "他因為遲到被解僱了，所以現在他早起是為了不錯過火車。"
+                            },
+                            {
+                                term: "Por + 交換/價格/代替  vs.  Para + 收件人/用途",
+                                meaning: "等價交換或代理 vs. 最終歸屬對象",
+                                es: "Compré esta taza por diez euros para regalarla a mi profesora.",
+                                en: "I bought this mug for ten euros to give it as a gift to my teacher.",
+                                zh: "我花十歐元買了這個馬克杯，是為了送給我的老師。"
+                            },
+                            {
+                                term: "Por + 途徑/媒介/大致區域  vs.  Para + 明確目的地",
+                                meaning: "經過某處或透過工具 vs. 前往終點",
+                                es: "Pasamos por Valencia cuando íbamos en coche para Barcelona.",
+                                en: "We passed through Valencia when we were going by car to Barcelona.",
+                                zh: "我們開車前往巴塞隆納的途中經過了瓦倫西亞。"
+                            },
+                            {
+                                term: "Por + 時間段/模糊時間  vs.  Para + 截止期限",
+                                meaning: "在某時段內 vs. 某時間點之前必須完成",
+                                es: "Suelo estudiar por la noche porque el informe es para mañana a primera hora.",
+                                en: "I usually study at night because the report is due tomorrow first thing.",
+                                zh: "我通常在晚上讀書，因為這份報告明天一大早就要交。"
+                            }
+                        ],
+                        examples: [
+                            {
+                                es: "Para mí, viajar por todo el mundo es la mejor manera de aprender idiomas, por eso ahorro dinero para hacerlo.",
+                                en: "For me, traveling all over the world is the best way to learn languages, that's why I save money to do it.",
+                                zh: "對我而言，環遊世界是學習語言的最佳方式，正因如此我存錢是為了實現這件事。",
+                                note: "Para mí (個人觀點)、por todo el mundo (穿梭於世界各地)、por eso (因此)、para hacerlo (為了做到)。"
+                            }
+                        ],
+                        quiz: {
+                            question: "【DELE B2 真題模擬】填入正確介系詞：「這份合約必須在週五之前準備好，因為客戶是從馬德里搭飛機來的 (el viernes / avión)」。",
+                            options: [
+                                "El contrato es por el viernes y viene para avión.",
+                                "El contrato es para el viernes y viene por avión.",
+                                "El contrato es para el viernes y viene para avión."
+                            ],
+                            answer: 1,
+                            explanation: "截止期限用 para el viernes；交通媒介/方式用 por avión。"
+                        }
+                    },
+                    {
+                        id: "c1-c2-cleft-absolute-constructions",
+                        level: "C1",
+                        title: "C1/C2 高階句法：分裂強調句 (Oraciones Hendidas) 與絕對獨立分詞句",
+                        enTitle: "C1/C2 Advanced Syntax: Cleft Sentences & Absolute Participle Clauses",
+                        summary: "DELE C1 與 C2 閱讀理解及高分寫作的核心句型：掌握西班牙文如何透過 Ser + 關係詞進行焦點強調，以及如何用過去分詞/動名詞壓縮複雜時間與因果子句。",
+                        rules: [
+                            {
+                                subtitle: "1. 分裂強調句結構 (Oraciones Hendidas / Ecuacionales)",
+                                desc: "用來強調句子中的特定成分（人、事、時間、地點、原因）。公式：被強調成分 + ser (與主句時態一致) + quien/quienes (強調人) 或 el que/la que/lo que (強調物/事) 或 donde (地點) 或 cuando (時間) 或 por lo que (原因)。",
+                                formula: "強調人：Fuiste tú quien me ayudó. (是你幫了我的) ｜ 強調原因：Es por eso por lo que te llamo. (正因如此我才打給你)"
+                            },
+                            {
+                                subtitle: "2. 絕對獨立結構 (Construcciones Absolutas：過去分詞 / 動名詞)",
+                                desc: "將「過去分詞（需與後方名詞保持陰陽單複數一致！）」或「動名詞」置於句首，省略連接詞（cuando, después de que, como），使文章呈現 C1/C2 級別的精煉書面語風格。",
+                                formula: "Terminada la reunión (阴性單數一致), todos salieron. (= Cuando terminó la reunión...)"
+                            }
+                        ],
+                        vocabItems: [
+                            {
+                                term: "Ser + 人 + quien / el que (分裂句強調主詞/受詞)",
+                                meaning: "中文譯為「正是某人...」",
+                                es: "Fue mi abuela quien me enseñó a cocinar estos platos tradicionales.",
+                                en: "It was my grandmother who taught me how to cook these traditional dishes.",
+                                zh: "正是我祖母教會我烹調這些傳統菜餚的。"
+                            },
+                            {
+                                term: "Es por eso por lo que... / Fue entonces cuando...",
+                                meaning: "分裂句強調原因或時間（DELE C1/C2 辯論必用）",
+                                es: "Es precisamente por esa razón por lo que debemos actuar de inmediato.",
+                                en: "It is precisely for that reason that we must act immediately.",
+                                zh: "正是出於這個原因，我們才必須立即採取行動。"
+                            },
+                            {
+                                term: "過去分詞 + 名詞 (絕對獨立分詞句，性數一致！)",
+                                meaning: "替代「一旦...完成之後」，分詞隨後方名詞變陰陽單複數",
+                                es: "Analizadas todas las propuestas, el comité eligió la más sostenible.",
+                                en: "All the proposals having been analyzed, the committee chose the most sustainable one.",
+                                zh: "在分析完所有提案後（analizadas 陰性複數一致），委員會選出了最具永續性的一項。"
+                            },
+                            {
+                                term: "Estando / Habiendo + 過去分詞 (複合動名詞獨立句)",
+                                meaning: "表達動作完成在先或伴隨狀態",
+                                es: "Habiendo demostrado su inocencia, el acusado quedó en libertad.",
+                                en: "Having proven his innocence, the defendant was released.",
+                                zh: "在證明了自己的清白之後，被告獲釋了。"
+                            }
+                        ],
+                        examples: [
+                            {
+                                es: "Resueltas las dudas iniciales, fue el propio director quien anunció el nuevo plan estratégico.",
+                                en: "Once the initial doubts were resolved, it was the director himself who announced the new strategic plan.",
+                                zh: "在解決了最初的疑慮之後，正是總監本人宣布了新的策略計畫。",
+                                note: "一句話融合 C2 級別的「絕對獨立分詞句 (Resueltas las dudas)」與「分裂強調句 (fue... quien)」。"
+                            }
+                        ],
+                        quiz: {
+                            question: "【DELE C1/C2 真題模擬】選出過去分詞性數一致完全正確的絕對獨立句：「在解決了所有問題 (los problemas) 之後，我們簽署了合約」。",
+                            options: [
+                                "Resuelto todos los problemas, firmamos el contrato.",
+                                "Resueltos todos los problemas, firmamos el contrato.",
+                                "Resueltas todos los problemas, firmamos el contrato."
+                            ],
+                            answer: 1,
+                            explanation: "los problemas 為陽性複數名詞，絕對獨立結構中的過去分詞必須與其保持性數一致，故用 Resueltos。"
+                        }
+                    },
+                    {
+                        id: "c2-literary-subjunctive-nuances",
+                        level: "C2",
+                        title: "C2 精通級專題：將來虛擬式、倒裝讓步與高階語氣詞",
+                        enTitle: "C2 Mastery: Future Subjunctive, Inverted Concessives & Modal Particles",
+                        summary: "專為衝刺 DELE C2（Maestría）設計的殿堂級語法：掌握法律成語中的將來虛擬式（-re）、無連接詞讓步句、重複虛擬式（Diga lo que diga）與重複動詞讓步（Venga de donde venga）。",
+                        tables: [
+                            {
+                                title: "C2 精通級三大高階句型公式對照表",
+                                headers: ["C2 語法結構", "構成公式", "標準例句", "語用與文體色彩"],
+                                rows: [
+                                    ["將來虛擬式 (Futuro de Subj.)", "簡單過去 ellos 字根去 -ron + -re, -res, -re, -remos, -reis, -ren", "Sea lo que fuere (無論發生什麼事)", "法律條文、諺語與正式文學修辭"],
+                                    ["關係詞重複虛擬式", "現在虛擬式 + 關係詞 + 相同現在虛擬式", "Hagas lo que hagas, te apoyaré.", "強烈讓步：「無論你做什麼...」"],
+                                    ["倒裝讓步結構", "Por + 形容詞/副詞 + que + 虛擬式 / 動詞前置", "Valga lo que valga / Cueste lo que cueste", "強調不計代價或程度極高"]
+                                ]
+                            }
+                        ],
+                        rules: [
+                            {
+                                subtitle: "1. 關係詞重複虛擬式結構（無論...都...）",
+                                desc: "將同一個動詞的「現在虛擬式」放在關係詞（lo que, quien, como, donde, cuando）前後，構成 C2 最高級別的無條件讓步句：Diga lo que diga（無論他說什麼）、Venga quien venga（無論誰來）、Pase lo que pase（無論發生什麼事）、Cueste lo que cueste（不惜一切代價）。",
+                                formula: "Digan lo que digan los críticos, la obra es una obra maestra. (無論評論家怎麼說，這都是一部傑作)"
+                            },
+                            {
+                                subtitle: "2. 將來虛擬式 (Futuro de Subjuntivo) 的現代固定遺存",
+                                desc: "現代日常口語已由現在虛擬式取代，但在法律文件、官方公告、諺語以及 C2 文學閱讀中仍頻繁出現：Adonde fueres, haz lo que vieres（入鄉隨俗）、Si hubiere lugar（如屬必要）、Sea como fuere（無論如何）。",
+                                formula: "El que infringiere la ley será sancionado. (凡違法者將受處罰 - 法律條文典型句)"
+                            }
+                        ],
+                        vocabItems: [
+                            {
+                                term: "Pase lo que pase / Sea como fuere (無論如何 / 無論發生什麼)",
+                                meaning: "C2 最高頻高雅讓步慣用語",
+                                es: "Sea como fuere, debemos entregar la investigación antes del plazo establecido.",
+                                en: "Be that as it may, we must submit the research before the established deadline.",
+                                zh: "無論如何，我們都必須在規定期限前提交這份研究。"
+                            },
+                            {
+                                term: "Cueste lo que cueste (不惜一切代價)",
+                                meaning: "重複虛擬式表達堅定決心",
+                                es: "Estamos decididos a sacar adelante este proyecto, cueste lo que cueste.",
+                                en: "We are determined to carry this project forward, whatever it takes.",
+                                zh: "我們下定決心要推進這個專案，不惜一切代價。"
+                            },
+                            {
+                                term: "Que yo sepa / Que digamos (據我所知 / 算得上...)",
+                                meaning: "C2 語氣限定與委婉修辭結構",
+                                es: "Que yo sepa, nadie ha presentado todavía una queja formal al respecto.",
+                                en: "As far as I know, nobody has filed a formal complaint about it yet.",
+                                zh: "據我所知，目前還沒有人對此提出正式申訴。"
+                            },
+                            {
+                                term: "Como si + 過去未完成/過去完成虛擬式 (彷彿 / 好像)",
+                                meaning: "永遠接過去時態的虛擬式（絕不能接現在虛擬式！）",
+                                es: "Habla de política internacional como si fuera un experto diplomático.",
+                                en: "He talks about international politics as if he were an expert diplomat.",
+                                zh: "他談論國際政治的口吻，彷彿他是一位資深外交官似的。"
+                            }
+                        ],
+                        examples: [
+                            {
+                                es: "Digan lo que digan los demás, él sigue actuando como si nada hubiera ocurrido.",
+                                en: "No matter what others say, he keeps acting as if nothing had happened.",
+                                zh: "無論別人怎麼說，他依然表現得好像什麼事都沒發生過一樣。",
+                                note: "Digan lo que digan (C2 重複虛擬式讓步) + como si nada hubiera ocurrido (過去完成虛擬式)。"
+                            }
+                        ],
+                        quiz: {
+                            question: "【DELE C2 真題模擬】選出文法與修辭完全正確的 C2 句子：「他花錢的樣子好像他是百萬富翁似的 (como si / ser)」。",
+                            options: [
+                                "Gasta dinero como si sea millonario.",
+                                "Gasta dinero como si fuera millonario.",
+                                "Gasta dinero como si es millonario."
+                            ],
+                            answer: 1,
+                            explanation: "como si 引導與事實相反的比喻假設，在西班牙文中永遠強制搭配「過去未完成虛擬式 (fuera)」或「過去完成虛擬式」。"
+                        }
+                    }
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // 2. 全域狀態管理與系統初始化 (確保 A1 - C2 完整渲染與防錯)
+        // =========================================================================
+        let activeTopicId = null;
+        let activeLevelFilter = 'ALL';
+        let showEn = true;
+        let showZh = true;
+        let expandedCategories = new Set(grammarDatabase.map(c => c.categoryId));
+        let completedTopics = new Set();
+        let spanishVoice = null;
+        let currentAudioElement = null;
+
+        try {
+            const saved = localStorage.getItem('dele_grammar_completed');
+            if (saved) {
+                completedTopics = new Set(JSON.parse(saved));
+            }
+        } catch (e) {
+            completedTopics = new Set();
+        }
+
+        function loadSpanishVoices() {
+            if (!('speechSynthesis' in window)) return;
+            const voices = window.speechSynthesis.getVoices();
+            if (voices && voices.length > 0) {
+                spanishVoice = voices.find(v => v.lang === 'es-ES') ||
+                               voices.find(v => v.lang.startsWith('es-')) ||
+                               voices.find(v => v.lang.toLowerCase().includes('es')) ||
+                               null;
+            }
+        }
+
+        if ('speechSynthesis' in window) {
+            loadSpanishVoices();
+            window.speechSynthesis.onvoiceschanged = loadSpanishVoices;
+        }
+
+        function initApp() {
+            try {
+                updateProgressUI();
+                renderSidebar('');
+                showSyllabusOverview();
+                setupEventListeners();
+            } catch (err) {
+                console.error("初始化錯誤:", err);
+                const contentArea = document.getElementById('content-area');
+                if (contentArea) {
+                    contentArea.innerHTML = `<div class="p-6 bg-red-50 text-red-800 rounded-2xl">載入發生異常，請重新整理頁面。(${err.message})</div>`;
+                }
+            }
+        }
+
+        // =========================================================================
+        // 3. 左側 A1-C2 樹狀目錄渲染
+        // =========================================================================
+        function renderSidebar(searchQuery = '') {
+            const treeContainer = document.getElementById('grammar-tree');
+            if (!treeContainer) return;
+            const q = searchQuery.trim().toLowerCase();
+            let html = '';
+
+            grammarDatabase.forEach(cat => {
+                const filteredTopics = cat.topics.filter(t => {
+                    const matchLevel = activeLevelFilter === 'ALL' || t.level === activeLevelFilter;
+                    if (!matchLevel) return false;
+                    if (!q) return true;
+                    const inTitle = t.title.toLowerCase().includes(q) || t.enTitle.toLowerCase().includes(q);
+                    const inSummary = t.summary.toLowerCase().includes(q);
+                    const inVocab = (t.vocabItems || []).some(v => v.term.toLowerCase().includes(q) || v.es.toLowerCase().includes(q) || v.zh.toLowerCase().includes(q));
+                    const inExamples = (t.examples || []).some(ex => ex.es.toLowerCase().includes(q) || ex.zh.toLowerCase().includes(q));
+                    return inTitle || inSummary || inVocab || inExamples;
+                });
+
+                if (filteredTopics.length === 0) return;
+
+                const isExpanded = expandedCategories.has(cat.categoryId) || q.length > 0;
+
+                html += `
+                    <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs">
+                        <button onclick="toggleCategory('${cat.categoryId}')" 
+                                class="w-full px-3.5 py-3 text-left flex items-start justify-between gap-2 hover:bg-slate-50 transition-colors">
+                            <div class="min-w-0 flex-1">
+                                <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-100 text-amber-900 mb-1">
+                                    ${cat.levelBadge}
+                                </span>
+                                <h3 class="text-xs sm:text-sm font-extrabold text-slate-800 leading-snug">${cat.categoryTitle}</h3>
+                            </div>
+                            <i class="ph ph-caret-${isExpanded ? 'up' : 'down'} text-slate-400 mt-1 shrink-0"></i>
+                        </button>
+                        <div class="${isExpanded ? 'block' : 'hidden'} border-t border-slate-100 bg-slate-50/50 p-1.5 space-y-1">
+                            ${filteredTopics.map(t => {
+                                const isActive = t.id === activeTopicId;
+                                const isDone = completedTopics.has(t.id);
+                                return `
+                                    <button onclick="selectTopic('${t.id}'); closeMobileSidebar();" 
+                                            class="w-full text-left px-3 py-2 rounded-xl text-xs transition-all flex items-start justify-between gap-2 ${
+                                                isActive 
+                                                ? 'bg-spanishRed text-white font-bold shadow-xs' 
+                                                : 'text-slate-700 hover:bg-white hover:shadow-2xs font-medium'
+                                            }">
+                                        <span class="leading-relaxed flex-1">
+                                            <span class="inline-block px-1.5 py-0.2 rounded text-[10px] font-extrabold mr-1 ${isActive ? 'bg-white/20 text-white' : 'bg-slate-200/80 text-slate-700'}">${t.level}</span>
+                                            ${t.title}
+                                        </span>
+                                        ${isDone ? `<i class="ph-fill ph-check-circle ${isActive ? 'text-amber-300' : 'text-emerald-500'} text-sm shrink-0 mt-0.5"></i>` : ''}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+
+            if (!html) {
+                html = `<div class="p-6 text-center text-xs text-slate-500 bg-white rounded-2xl border border-slate-200">找不到符合「${escapeHtml(searchQuery)}」的考點，請嘗試其他關鍵字或切換級別。</div>`;
+            }
+
+            treeContainer.innerHTML = html;
+        }
+
+        function toggleCategory(catId) {
+            if (expandedCategories.has(catId)) {
+                expandedCategories.delete(catId);
+            } else {
+                expandedCategories.add(catId);
+            }
+            renderSidebar(document.getElementById('search-input').value);
+        }
+
+        // =========================================================================
+        // 4. A1 - C2 完整考綱總覽首頁渲染
+        // =========================================================================
+        function showSyllabusOverview() {
+            activeTopicId = null;
+            renderSidebar(document.getElementById('search-input').value);
+
+            const breadcrumb = document.getElementById('breadcrumb');
+            breadcrumb.innerHTML = `<span class="font-bold text-spanishRed flex items-center gap-1"><i class="ph-fill ph-exam"></i> DELE / SIELE 官方文法考綱總覽 (A1 – C2 完整架構)</span>`;
+
+            const levelDescriptions = [
+                { lvl: "A1", name: "入門級 Acceso", color: "bg-emerald-600", desc: "發音重音規則、名詞陰陽性、Ser/Estar/Hay、直陳式現在時、正在進行式、基礎方位與數字時間。" },
+                { lvl: "A2", name: "基礎級 Plataforma", color: "bg-teal-600", desc: "現在完成時 vs. 簡單過去時、過去未完成時、Gustar 逆向動詞、雙受格代名詞 (Se lo)、肯定與否定命令式。" },
+                { lvl: "B1", name: "中級 Umbral", color: "bg-blue-600", desc: "三大敘事過去時整合、將來與條件式推測用法、Por vs. Para、高頻動詞片語、意外事件 Se 與現在虛擬式入門。" },
+                { lvl: "B2", name: "中高級 Avanzado", color: "bg-indigo-600", desc: "虛擬式四大時態時序配合、副詞與未知先行詞子句、動詞固定介系詞支配、間接引語時態後退與 Si 假設句。" },
+                { lvl: "C1", name: "高級 Dominio", color: "bg-purple-600", desc: "高分寫作轉折與讓步連接詞 (De ahí que / Por mucho que)、De + 複合原形動詞條件替換、分裂強調句與絕對獨立分詞句。" },
+                { lvl: "C2", name: "精通級 Maestría", color: "bg-spanishRed", desc: "將來虛擬式 (-re) 法律與文學遺存、關係詞重複虛擬式 (Diga lo que diga)、倒裝讓步結構與母語級語氣修辭。" }
+            ];
+
+            const contentArea = document.getElementById('content-area');
+            contentArea.innerHTML = `
+                <!-- 頂部英雄橫幅 -->
+                <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-spanishRed rounded-3xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
+                    <div class="relative z-10 max-w-3xl space-y-3">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-300 text-xs font-extrabold tracking-wide">
+                            <i class="ph-fill ph-certificate"></i> 塞萬提斯學院 (Instituto Cervantes) MCER A1–C2 標準考綱
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+                            西班牙語全級別文法大全 (A1 – C2)
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                            完整收錄 8 大文法體系、26 個檢定核心專題。每個專題均配備<strong>「規則公式詳解」</strong>、<strong>「完整變位對照表」</strong>、<strong>「一詞一例高頻用法卡片」</strong>、<strong>「高頻率文法用句深度解析」</strong>以及<strong>「模擬真題演練」</strong>，並支援西班牙語真人語音朗讀。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- A1 - C2 六大級別能力指標總覽卡片 -->
+                <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-xs space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                            <i class="ph-fill ph-stairs text-spanishRed text-xl"></i>
+                            A1 – C2 六大級別文法考綱地圖（點擊級別篩選目錄）
+                        </h3>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                        ${levelDescriptions.map(item => `
+                            <div onclick="filterByLevel('${item.lvl}')" class="cursor-pointer p-4 rounded-2xl bg-slate-50 hover:bg-amber-50/70 border border-slate-200/80 hover:border-amber-300 transition-all space-y-2 group">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold text-white ${item.color}">${item.lvl}</span>
+                                    <span class="text-xs font-bold text-slate-500 group-hover:text-spanishRed">${item.name} →</span>
+                                </div>
+                                <p class="text-xs text-slate-600 leading-relaxed">${item.desc}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <!-- 8 大文法體系完整單元導覽 -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-extrabold text-slate-900 px-1 flex items-center gap-2">
+                        <i class="ph-fill ph-books text-spanishRed text-xl"></i>
+                        八大核心文法體系（點擊任一專題進入深度講義與例句解析）
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        ${grammarDatabase.map(cat => `
+                            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between space-y-4">
+                                <div class="space-y-2">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-amber-100 text-amber-900">${cat.levelBadge}</span>
+                                        <span class="text-[11px] text-slate-400 font-medium">${cat.topics.length} 個專題</span>
+                                    </div>
+                                    <h4 class="text-base sm:text-lg font-extrabold text-slate-900">${cat.categoryTitle}</h4>
+                                    <p class="text-xs text-slate-400">${cat.categoryEn}</p>
+                                </div>
+                                <div class="space-y-1.5 pt-2 border-t border-slate-100">
+                                    ${cat.topics.map(t => {
+                                        const done = completedTopics.has(t.id);
+                                        return `
+                                            <button onclick="selectTopic('${t.id}')" class="w-full text-left px-3 py-2 rounded-xl bg-slate-50 hover:bg-red-50 text-xs sm:text-sm font-semibold text-slate-700 hover:text-spanishRed transition-colors flex items-center justify-between gap-2">
+                                                <span class="truncate">
+                                                    <span class="inline-block px-1.5 py-0.2 rounded text-[10px] font-extrabold bg-white border border-slate-200 text-slate-700 mr-1.5">${t.level}</span>
+                                                    ${t.title}
+                                                </span>
+                                                <i class="ph ${done ? 'ph-fill ph-check-circle text-emerald-500' : 'ph-arrow-right text-slate-400'} shrink-0"></i>
+                                            </button>
+                                        `;
+                                    }).join('')}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // =========================================================================
+        // 5. 選擇並渲染特定文法專題詳情 (結構化面板：規則公式 + 變位對照表 + 一詞一例 + 高頻用句解析)
+        // =========================================================================
+        // 5. 選擇並渲染特定文法專題詳情 (結構化面板：規則公式 + 變位對照表 + 一詞一例卡片)
+        // =========================================================================
+        function selectTopic(topicId) {
+            activeTopicId = topicId;
+            let currentTopic = null;
+            let currentCategory = null;
+            let flatTopics = [];
+
+            grammarDatabase.forEach(cat => {
+                cat.topics.forEach(t => {
+                    flatTopics.push({ topic: t, category: cat });
+                    if (t.id === topicId) {
+                        currentTopic = t;
+                        currentCategory = cat;
+                        expandedCategories.add(cat.categoryId);
+                    }
+                });
+            });
+
+            if (!currentTopic) {
+                showSyllabusOverview();
+                return;
+            }
+
+            renderSidebar(document.getElementById('search-input').value);
+
+            const currentIndex = flatTopics.findIndex(item => item.topic.id === topicId);
+            const prevTopic = currentIndex > 0 ? flatTopics[currentIndex - 1].topic : null;
+            const nextTopic = currentIndex < flatTopics.length - 1 ? flatTopics[currentIndex + 1].topic : null;
+
+            const breadcrumb = document.getElementById('breadcrumb');
+            breadcrumb.innerHTML = `
+                <button onclick="showSyllabusOverview()" class="hover:text-spanishRed font-semibold flex items-center gap-1">
+                    <i class="ph ph-house"></i> 考綱總覽
+                </button>
+                <i class="ph ph-caret-right text-slate-400"></i>
+                <span class="text-slate-600">${currentCategory.categoryTitle}</span>
+                <i class="ph ph-caret-right text-slate-400"></i>
+                <span class="font-bold text-spanishRed">${currentTopic.title}</span>
+            `;
+
+            const isCompleted = completedTopics.has(currentTopic.id);
+            const contentArea = document.getElementById('content-area');
+            const hasTables = currentTopic.tables && currentTopic.tables.length > 0;
+            const hasVocabItems = currentTopic.vocabItems && currentTopic.vocabItems.length > 0;
+
+            let secNum = 1;
+            const ruleSecNum = secNum++;
+            const tableSecNum = hasTables ? secNum++ : 0;
+            const vocabSecNum = hasVocabItems ? secNum++ : 0;
+            const exSecNum = secNum++;
+            const numChinese = ["零", "一", "二", "三", "四", "五"];
+
+            contentArea.innerHTML = `
+                <!-- 區塊 1：文法標題與核心摘要 -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xs border border-slate-200/80 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-spanishRed via-spanishYellow to-spanishRed"></div>
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-2">
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-spanishRed text-white">
+                                    DELE ${currentTopic.level} 核心考點
+                                </span>
+                                <span class="text-xs font-medium text-slate-400">${currentTopic.enTitle}</span>
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">${currentTopic.title}</h2>
+                        </div>
+                        <button onclick="toggleComplete('${currentTopic.id}')" 
+                                class="self-start shrink-0 flex items-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+                                    isCompleted 
+                                    ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' 
+                                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                                }">
+                            <i class="ph ${isCompleted ? 'ph-fill ph-check-circle text-emerald-600' : 'ph-circle'} text-lg"></i>
+                            <span>${isCompleted ? '已掌握此考點' : '標記為已掌握'}</span>
+                        </button>
+                    </div>
+                    <p class="mt-4 text-slate-600 leading-relaxed text-sm sm:text-base bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                        ${currentTopic.summary}
+                    </p>
+                </div>
+
+                <!-- 區塊 2：核心文法規則與公式 -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xs border border-slate-200/80 space-y-5">
+                    <div class="flex items-center space-x-2 border-b border-slate-100 pb-3">
+                        <i class="ph-fill ph-book-open-text text-spanishRed text-xl"></i>
+                        <h3 class="text-lg font-extrabold text-slate-900">${numChinese[ruleSecNum]}、核心文法規則與公式詳解</h3>
+                    </div>
+                    <div class="grid grid-cols-1 gap-4">
+                        ${currentTopic.rules.map(rule => `
+                            <div class="p-4 sm:p-5 rounded-2xl bg-amber-50/40 border border-amber-200/70 space-y-2.5">
+                                <h4 class="font-bold text-slate-900 text-base">${rule.subtitle}</h4>
+                                <p class="text-sm text-slate-700 leading-relaxed">${rule.desc}</p>
+                                <div class="mt-2 p-3 rounded-xl bg-white border border-amber-200/80 text-xs sm:text-sm font-mono text-slate-800 flex items-start space-x-2 shadow-2xs">
+                                    <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-sans font-extrabold text-[11px] shrink-0">公式</span>
+                                    <span class="leading-relaxed">${rule.formula}</span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <!-- 區塊 2.5：完整變位與語法對照表 (Tables) -->
+                ${hasTables ? `
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xs border border-slate-200/80 space-y-5">
+                        <div class="flex items-center space-x-2 border-b border-slate-100 pb-3">
+                            <i class="ph-fill ph-table text-spanishRed text-xl"></i>
+                            <h3 class="text-lg font-extrabold text-slate-900">${numChinese[tableSecNum]}、完整變位與結構對照表</h3>
+                        </div>
+                        <div class="space-y-6">
+                            ${currentTopic.tables.map(tbl => `
+                                <div class="space-y-2.5">
+                                    <h4 class="text-sm sm:text-base font-bold text-slate-800 flex items-center gap-1.5">
+                                        <span class="w-2 h-2 rounded-full bg-spanishRed"></span>
+                                        ${tbl.title}
+                                    </h4>
+                                    <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                            <thead>
+                                                <tr class="bg-slate-900 text-white">
+                                                    ${tbl.headers.map(h => `<th class="p-3 font-bold whitespace-nowrap border-r border-slate-700 last:border-r-0">${h}</th>`).join('')}
+                                                </tr>
+                                            </thead>
+                                            <tbody class="divide-y divide-slate-200 bg-white">
+                                                ${tbl.rows.map((row, rIdx) => `
+                                                    <tr class="${rIdx % 2 === 1 ? 'bg-slate-50/70' : ''} hover:bg-amber-50/50 transition-colors">
+                                                        ${row.map((cell, cIdx) => `
+                                                            <td class="p-3 border-r border-slate-100 last:border-r-0 ${cIdx === 0 ? 'font-bold text-slate-900 bg-slate-50/90 whitespace-nowrap' : 'text-slate-700 font-medium'}">
+                                                                ${cell}
+                                                            </td>
+                                                        `).join('')}
+                                                    </tr>
+                                                `).join('')}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+
+                <!-- 區塊 3：相關動詞 / 片語 / 搭配詞「一詞一例」結構化卡片列表 -->
+                ${hasVocabItems ? `
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xs border border-slate-200/80 space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                            <div class="flex items-center space-x-2">
+                                <i class="ph-fill ph-list-numbers text-spanishRed text-xl"></i>
+                                <h3 class="text-lg font-extrabold text-slate-900">${numChinese[vocabSecNum]}、相關詞條與高頻片語（一詞一例對照表）</h3>
+                            </div>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-red-50 text-spanishRed">
+                                共 ${currentTopic.vocabItems.length} 組必考用法 ・ 點擊喇叭聽發音
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-4">
+                            ${currentTopic.vocabItems.map((item, vIdx) => `
+                                <div class="p-4 sm:p-5 rounded-2xl bg-white border-2 border-slate-100 hover:border-amber-300 transition-all shadow-2xs space-y-3">
+                                    <!-- 頂部詞條標題與定義 -->
+                                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+                                        <div class="flex items-center gap-2.5">
+                                            <span class="w-6 h-6 rounded-lg bg-slate-900 text-white text-xs font-extrabold flex items-center justify-center shrink-0">
+                                                ${vIdx + 1}
+                                            </span>
+                                            <span class="text-base sm:text-lg font-extrabold text-spanishRed">${item.term}</span>
+                                        </div>
+                                        <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-900 border border-amber-200/70">
+                                            ${item.meaning}
+                                        </span>
+                                    </div>
+
+                                    <!-- 專屬西語例句 + 發音與複製按鈕 -->
+                                    <div class="flex items-start justify-between gap-3 bg-slate-50/90 p-3.5 rounded-xl">
+                                        <div class="space-y-2 flex-1 min-w-0">
+                                            <div class="flex items-start space-x-2">
+                                                <span class="mt-0.5 px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-spanishRed text-white shrink-0">ES</span>
+                                                <p class="text-sm sm:text-base font-bold text-slate-900 leading-snug">${item.es}</p>
+                                            </div>
+                                            <div class="lang-en flex items-start space-x-2 ${showEn ? '' : 'hidden'}">
+                                                <span class="mt-0.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-100 text-indigo-800 shrink-0">EN</span>
+                                                <p class="text-xs sm:text-sm text-slate-600 font-medium">${item.en}</p>
+                                            </div>
+                                            <div class="lang-zh flex items-start space-x-2 ${showZh ? '' : 'hidden'}">
+                                                <span class="mt-0.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 shrink-0">中</span>
+                                                <p class="text-xs sm:text-sm text-slate-800 font-medium">${item.zh}</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="flex flex-col sm:flex-row items-center gap-1.5 shrink-0">
+                                            <button onclick="speakVocabItem(${vIdx})" title="聆聽西語發音" class="p-2.5 rounded-xl bg-white text-spanishRed hover:bg-spanishRed hover:text-white shadow-2xs border border-slate-200 transition-all">
+                                                <i class="ph-fill ph-speaker-high text-lg"></i>
+                                            </button>
+                                            <button onclick="copyVocabItem(${vIdx})" title="複製詞條與例句" class="p-2.5 rounded-xl bg-white text-slate-600 hover:text-slate-900 shadow-2xs border border-slate-200 transition-all">
+                                                <i class="ph ph-copy text-lg"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+
+                <!-- 區塊 4：綜合情境長句與考點解析 -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xs border border-slate-200/80 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                        <div class="flex items-center space-x-2">
+                            <i class="ph-fill ph-translate text-spanishRed text-xl"></i>
+                            <h3 class="text-lg font-extrabold text-slate-900">${numChinese[exSecNum]}、高頻率文法用句與結構深度解析</h3>
+                        </div>
+                        <span class="text-xs text-slate-400">點擊喇叭聆聽整句西班牙文朗讀</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        ${currentTopic.examples.map((ex, idx) => `
+                            <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/90 hover:bg-slate-100/70 transition-colors border border-slate-200/70 space-y-3">
+                                <div class="flex items-start justify-between gap-3">
+                                    <div class="flex items-start space-x-2.5">
+                                        <span class="mt-1 px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-spanishRed text-white shrink-0">ES</span>
+                                        <p class="text-base sm:text-lg font-bold text-slate-900 leading-snug">${ex.es}</p>
+                                    </div>
+                                    <div class="flex items-center space-x-1.5 shrink-0">
+                                        <button onclick="speakSpanish(${idx})" title="聆聽西語發音" class="p-2.5 rounded-xl bg-white text-spanishRed hover:bg-spanishRed hover:text-white shadow-2xs border border-slate-200 transition-all">
+                                            <i class="ph-fill ph-speaker-high text-lg"></i>
+                                        </button>
+                                        <button onclick="copySentence(${idx})" title="複製例句" class="p-2.5 rounded-xl bg-white text-slate-600 hover:text-slate-900 shadow-2xs border border-slate-200 transition-all">
+                                            <i class="ph ph-copy text-lg"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="lang-en flex items-start space-x-2.5 ${showEn ? '' : 'hidden'}">
+                                    <span class="mt-0.5 px-2 py-0.5 rounded-md text-[11px] font-bold bg-indigo-100 text-indigo-800 shrink-0">EN</span>
+                                    <p class="text-sm text-slate-700 font-medium">${ex.en}</p>
+                                </div>
+
+                                <div class="lang-zh flex items-start space-x-2.5 ${showZh ? '' : 'hidden'}">
+                                    <span class="mt-0.5 px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-800 shrink-0">中</span>
+                                    <p class="text-sm text-slate-800 font-medium">${ex.zh}</p>
+                                </div>
+
+                                <div class="pt-2.5 border-t border-slate-200/70 flex items-start space-x-2 text-xs text-slate-600">
+                                    <i class="ph-fill ph-lightbulb text-amber-500 text-base shrink-0 mt-0.5"></i>
+                                    <span class="leading-relaxed"><strong>考點解析：</strong>${ex.note}</span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <!-- 區塊 5：DELE / SIELE 隨堂模擬真題測驗 -->
+                ${currentTopic.quiz ? `
+                    <div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-6 sm:p-8 text-white shadow-md space-y-4">
+                        <div class="flex items-center space-x-2 text-amber-400">
+                            <i class="ph-fill ph-exam text-xl"></i>
+                            <h3 class="text-base sm:text-lg font-extrabold tracking-wide">DELE / SIELE 檢定隨堂真題演練</h3>
+                        </div>
+                        <p class="text-sm sm:text-base text-slate-100 font-medium leading-relaxed">${currentTopic.quiz.question}</p>
+                        <div class="grid grid-cols-1 gap-2.5 pt-1" id="quiz-options">
+                            ${currentTopic.quiz.options.map((opt, idx) => `
+                                <button onclick="checkQuizAnswer(${idx}, ${currentTopic.quiz.answer})" 
+                                        class="quiz-opt-btn w-full text-left p-3.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-sm transition-all flex items-center justify-between">
+                                    <span>${String.fromCharCode(65 + idx)}. ${opt}</span>
+                                    <span class="quiz-status-icon"></span>
+                                </button>
+                            `).join('')}
+                        </div>
+                        <div id="quiz-feedback" class="hidden p-4 rounded-xl text-xs sm:text-sm leading-relaxed"></div>
+                    </div>
+                ` : ''}
+
+                <!-- 上一章 / 下一章導覽列 -->
+                <div class="flex items-center justify-between pt-2 pb-8 gap-3">
+                    ${prevTopic ? `
+                        <button onclick="selectTopic('${prevTopic.id}')" class="flex-1 sm:flex-none flex items-center space-x-2 px-4 py-3 rounded-xl bg-white border border-slate-200 hover:border-spanishRed text-slate-700 hover:text-spanishRed text-xs sm:text-sm font-bold shadow-2xs transition-all">
+                            <i class="ph ph-arrow-left"></i>
+                            <span class="truncate max-w-[140px] sm:max-w-[220px]">${prevTopic.title}</span>
+                        </button>
+                    ` : '<div></div>'}
+
+                    ${nextTopic ? `
+                        <button onclick="selectTopic('${nextTopic.id}')" class="flex-1 sm:flex-none flex items-center justify-end space-x-2 px-4 py-3 rounded-xl bg-spanishRed hover:bg-red-800 text-white text-xs sm:text-sm font-bold shadow-sm transition-all">
+                            <span class="truncate max-w-[140px] sm:max-w-[220px]">下一考點：${nextTopic.title}</span>
+                            <i class="ph ph-arrow-right"></i>
+                        </button>
+                    ` : `
+                        <button onclick="showSyllabusOverview()" class="flex items-center space-x-2 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-all">
+                            <span>恭喜完成全套考綱！返回總覽</span>
+                            <i class="ph ph-trophy"></i>
+                        </button>
+                    `}
+                </div>
+            `;
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =========================================================================
+        // 6. 雙引擎西班牙文發音系統 (解決按喇叭沒聲音的問題)
+        // =========================================================================
+        function playSpanishText(text) {
+            if (!text) return;
+
+            // 停止任何正在播放的音訊
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            if (currentAudioElement) {
+                currentAudioElement.pause();
+                currentAudioElement = null;
+            }
+
+            let speechStarted = false;
+
+            // 引擎 1：原生 Web Speech API（搭配強制喚醒與明確聲線匹配）
+            if ('speechSynthesis' in window) {
+                try {
+                    loadSpanishVoices();
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    utterance.lang = 'es-ES';
+                    if (spanishVoice) {
+                        utterance.voice = spanishVoice;
+                    }
+                    utterance.rate = 0.92;
+                    utterance.pitch = 1.0;
+                    utterance.volume = 1.0;
+
+                    utterance.onstart = () => {
+                        speechStarted = true;
+                        showToast("🔊 正在朗讀西班牙文...");
+                    };
+
+                    utterance.onerror = () => {
+                        playFallbackAudio(text);
+                    };
+
+                    // 部分瀏覽器處於暫停狀態需先 resume
+                    if (window.speechSynthesis.paused) {
+                        window.speechSynthesis.resume();
+                    }
+                    window.speechSynthesis.speak(utterance);
+
+                    // 若 450 毫秒內系統語音無反應（常見於行動裝置或內嵌框架），自動切換備援音訊流
+                    setTimeout(() => {
+                        if (!speechStarted && !window.speechSynthesis.speaking) {
+                            playFallbackAudio(text);
+                        }
+                    }, 450);
+                } catch (err) {
+                    playFallbackAudio(text);
+                }
+            } else {
+                playFallbackAudio(text);
+            }
+        }
+
+        // 引擎 2：線上標準西班牙文 TTS 音訊流備援
+        function playFallbackAudio(text) {
+            try {
+                const encodedText = encodeURIComponent(text);
+                const ttsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodedText}&tl=es&client=tw-ob`;
+                currentAudioElement = new Audio(ttsUrl);
+                currentAudioElement.play()
+                    .then(() => {
+                        showToast("🔊 正在朗讀西班牙文...");
+                    })
+                    .catch(() => {
+                        showToast("⚠️ 請確認裝置未開啟靜音模式後再試一次");
+                    });
+            } catch (e) {
+                showToast("⚠️ 語音播放受限，請檢查瀏覽器音量設定");
+            }
+        }
+
+        function speakVocabItem(vocabIndex) {
+            const topic = getCurrentTopicObj();
+            if (!topic || !topic.vocabItems || !topic.vocabItems[vocabIndex]) return;
+            playSpanishText(topic.vocabItems[vocabIndex].es);
+        }
+
+        function speakSpanish(exampleIndex) {
+            const topic = getCurrentTopicObj();
+            if (!topic || !topic.examples[exampleIndex]) return;
+            playSpanishText(topic.examples[exampleIndex].es);
+        }
+
+        function copyVocabItem(vocabIndex) {
+            const topic = getCurrentTopicObj();
+            if (!topic || !topic.vocabItems || !topic.vocabItems[vocabIndex]) return;
+            const item = topic.vocabItems[vocabIndex];
+            const fullText = `【${item.term}】(${item.meaning})\n[ES] ${item.es}\n[EN] ${item.en}\n[中] ${item.zh}`;
+            copyToClipboard(fullText, "已複製詞條與三語例句！");
+        }
+
+        function copySentence(exampleIndex) {
+            const topic = getCurrentTopicObj();
+            if (!topic || !topic.examples[exampleIndex]) return;
+            const ex = topic.examples[exampleIndex];
+            const fullText = `[ES] ${ex.es}\n[EN] ${ex.en}\n[中] ${ex.zh}`;
+            copyToClipboard(fullText, "已複製西・英・中三語例句！");
+        }
+
+        function copyToClipboard(text, successMsg) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (err) {
+                showToast("複製失敗，請手動選取文字");
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // =========================================================================
+        // 7. 其他互動功能：級別篩選、測驗與進度追蹤
+        // =========================================================================
+        function filterByLevel(level) {
+            activeLevelFilter = level;
+            document.querySelectorAll('.level-filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-level') === level) {
+                    btn.className = "level-filter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-spanishRed text-white shadow-xs transition-all";
+                } else {
+                    btn.className = "level-filter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all";
+                }
+            });
+            renderSidebar(document.getElementById('search-input').value);
+        }
+
+        function getCurrentTopicObj() {
+            for (const cat of grammarDatabase) {
+                const found = cat.topics.find(t => t.id === activeTopicId);
+                if (found) return found;
+            }
+            return null;
+        }
+
+        function toggleLang(lang) {
+            if (lang === 'en') {
+                showEn = !showEn;
+                const btn = document.getElementById('btn-toggle-en');
+                btn.className = showEn 
+                    ? "px-2 py-1 rounded-lg bg-white text-slate-900 shadow-xs transition-all"
+                    : "px-2 py-1 rounded-lg text-slate-400 hover:text-slate-600 transition-all";
+                document.querySelectorAll('.lang-en').forEach(el => el.classList.toggle('hidden', !showEn));
+            } else if (lang === 'zh') {
+                showZh = !showZh;
+                const btn = document.getElementById('btn-toggle-zh');
+                btn.className = showZh 
+                    ? "px-2 py-1 rounded-lg bg-white text-slate-900 shadow-xs ml-1 transition-all"
+                    : "px-2 py-1 rounded-lg text-slate-400 hover:text-slate-600 ml-1 transition-all";
+                document.querySelectorAll('.lang-zh').forEach(el => el.classList.toggle('hidden', !showZh));
+            }
+        }
+
+        // 檢定真題測驗檢查
+        function checkQuizAnswer(selectedIndex, correctIndex) {
+            const topic = getCurrentTopicObj();
+            if (!topic || !topic.quiz) return;
+
+            const buttons = document.querySelectorAll('.quiz-opt-btn');
+            const feedback = document.getElementById('quiz-feedback');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                const iconSpan = btn.querySelector('.quiz-status-icon');
+                btn.classList.remove('hover:bg-slate-700', 'border-slate-600');
+
+                if (idx === correctIndex) {
+                    btn.classList.add('bg-emerald-900/70', 'border-emerald-400', 'text-emerald-100');
+                    iconSpan.innerHTML = '<i class="ph-fill ph-check-circle text-emerald-400 text-lg"></i>';
+                } else if (idx === selectedIndex && selectedIndex !== correctIndex) {
+                    btn.classList.add('bg-rose-900/70', 'border-rose-400', 'text-rose-100');
+                    iconSpan.innerHTML = '<i class="ph-fill ph-x-circle text-rose-400 text-lg"></i>';
+                } else {
+                    btn.classList.add('opacity-50', 'border-slate-700');
+                }
+            });
+
+            feedback.classList.remove('hidden');
+            if (selectedIndex === correctIndex) {
+                feedback.className = "p-4 rounded-xl text-xs sm:text-sm bg-emerald-950/90 border border-emerald-500/50 text-emerald-200 leading-relaxed";
+                feedback.innerHTML = `<strong><i class="ph-fill ph-sparkle"></i> 答對了！</strong> ${topic.quiz.explanation}`;
+                if (!completedTopics.has(topic.id)) {
+                    toggleComplete(topic.id, true);
+                }
+            } else {
+                feedback.className = "p-4 rounded-xl text-xs sm:text-sm bg-rose-950/90 border border-rose-500/50 text-rose-200 leading-relaxed";
+                feedback.innerHTML = `<strong><i class="ph-fill ph-warning-circle"></i> 再想一下：</strong> ${topic.quiz.explanation}`;
+            }
+        }
+
+        // 切換章節完成狀態
+        function toggleComplete(topicId, forceTrue = false) {
+            if (forceTrue) {
+                completedTopics.add(topicId);
+            } else if (completedTopics.has(topicId)) {
+                completedTopics.delete(topicId);
+            } else {
+                completedTopics.add(topicId);
+                showToast("太棒了！已將此檢定考點標記為已掌握");
+            }
+            try {
+                localStorage.setItem('dele_grammar_completed', JSON.stringify([...completedTopics]));
+            } catch (e) {}
+            updateProgressUI();
+            renderSidebar(document.getElementById('search-input').value);
+            if (activeTopicId === topicId && !forceTrue) {
+                selectTopic(topicId);
+            }
+        }
+
+        function updateProgressUI() {
+            const totalTopics = grammarDatabase.reduce((acc, cat) => acc + cat.topics.length, 0);
+            const doneCount = completedTopics.size;
+            const percentage = totalTopics === 0 ? 0 : Math.round((doneCount / totalTopics) * 100);
+
+            document.getElementById('progress-text').textContent = `${doneCount} / ${totalTopics} 考點`;
+            document.getElementById('progress-bar').style.width = `${percentage}%`;
+        }
+
+        function toggleAllCategories(expand) {
+            if (expand) {
+                expandedCategories = new Set(grammarDatabase.map(c => c.categoryId));
+            } else {
+                expandedCategories.clear();
+            }
+            renderSidebar(document.getElementById('search-input').value);
+        }
+
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+        }
+
+        function setupEventListeners() {
+            const searchInput = document.getElementById('search-input');
+            searchInput.addEventListener('input', (e) => {
+                renderSidebar(e.target.value);
+            });
+
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const closeSidebarBtn = document.getElementById('close-sidebar-btn');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            const sidebar = document.getElementById('sidebar');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                sidebar.classList.remove('-translate-x-full');
+                backdrop.classList.remove('hidden');
+            });
+
+            const closeMenu = () => {
+                sidebar.classList.add('-translate-x-full');
+                backdrop.classList.add('hidden');
+            };
+
+            closeSidebarBtn.addEventListener('click', closeMenu);
+            backdrop.addEventListener('click', closeMenu);
+        }
+
+        function closeMobileSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            if (window.innerWidth < 1024) {
+                sidebar.classList.add('-translate-x-full');
+                backdrop.classList.add('hidden');
+            }
+        }
+
+        // 確保腳本解析完畢後立即執行初始化
+        initApp();
+    </script>
+</body>
+</html>
